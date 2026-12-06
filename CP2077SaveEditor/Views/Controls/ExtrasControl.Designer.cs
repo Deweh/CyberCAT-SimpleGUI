@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class ExtrasControl
     {
@@ -47,7 +49,7 @@
             gb_WardrobeExtra.Size = new System.Drawing.Size(845, 55);
             gb_WardrobeExtra.TabIndex = 0;
             gb_WardrobeExtra.TabStop = false;
-            gb_WardrobeExtra.Text = "Wardrobe Extra";
+            gb_WardrobeExtra.Text = Localizer.T("Extras.WardrobeExtra");
             // 
             // btn_ClearBlacklist
             // 
@@ -60,7 +62,7 @@
             btn_ClearBlacklist.Name = "btn_ClearBlacklist";
             btn_ClearBlacklist.Size = new System.Drawing.Size(124, 24);
             btn_ClearBlacklist.TabIndex = 59;
-            btn_ClearBlacklist.Text = "Clear Blacklist";
+            btn_ClearBlacklist.Text = Localizer.T("Extras.ClearBlacklist");
             btn_ClearBlacklist.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ClearBlacklist.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_ClearBlacklist.Click += btn_ClearBlacklist_Click;
@@ -76,7 +78,7 @@
             btn_UnlockAll.Name = "btn_UnlockAll";
             btn_UnlockAll.Size = new System.Drawing.Size(124, 24);
             btn_UnlockAll.TabIndex = 60;
-            btn_UnlockAll.Text = "Unlock Fast Travel";
+            btn_UnlockAll.Text = Localizer.T("Extras.UnlockFastTravel");
             btn_UnlockAll.TextColor = System.Drawing.SystemColors.ControlText;
             btn_UnlockAll.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_UnlockAll.Click += btn_UnlockAll_Click;
@@ -92,7 +94,7 @@
             gb_Player.Size = new System.Drawing.Size(845, 55);
             gb_Player.TabIndex = 61;
             gb_Player.TabStop = false;
-            gb_Player.Text = "Player";
+            gb_Player.Text = Localizer.T("Extras.Player");
             // 
             // btn_MakeVulnerable
             // 
@@ -105,7 +107,7 @@
             btn_MakeVulnerable.Name = "btn_MakeVulnerable";
             btn_MakeVulnerable.Size = new System.Drawing.Size(124, 24);
             btn_MakeVulnerable.TabIndex = 60;
-            btn_MakeVulnerable.Text = "Make Vulnerable";
+            btn_MakeVulnerable.Text = Localizer.T("Extras.MakeVulnerable");
             btn_MakeVulnerable.TextColor = System.Drawing.SystemColors.ControlText;
             btn_MakeVulnerable.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_MakeVulnerable.Click += btn_MakeVulnerable_Click;

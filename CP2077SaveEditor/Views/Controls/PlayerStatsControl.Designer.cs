@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class PlayerStatsControl
     {
@@ -90,7 +92,7 @@
             additionalPlayerStatsButton.Name = "additionalPlayerStatsButton";
             additionalPlayerStatsButton.Size = new System.Drawing.Size(124, 24);
             additionalPlayerStatsButton.TabIndex = 58;
-            additionalPlayerStatsButton.Text = "Edit Additional Stats";
+            additionalPlayerStatsButton.Text = Localizer.T("PlayerStats.EditAdditionalStats");
             additionalPlayerStatsButton.TextColor = System.Drawing.SystemColors.ControlText;
             additionalPlayerStatsButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             additionalPlayerStatsButton.Click += additionalPlayerStatsButton_Click;
@@ -265,7 +267,7 @@
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(83, 15);
             label1.TabIndex = 60;
-            label1.Text = "HEADHUNTER";
+            label1.Text = Localizer.T("PlayerStats.AttributeHeadhunter");
             // 
             // label2
             // 
@@ -274,7 +276,7 @@
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(74, 15);
             label2.TabIndex = 61;
-            label2.Text = "NETRUNNER";
+            label2.Text = Localizer.T("PlayerStats.AttributeNetrunner");
             // 
             // label3
             // 
@@ -283,7 +285,7 @@
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(53, 15);
             label3.TabIndex = 62;
-            label3.Text = "SHINOBI";
+            label3.Text = Localizer.T("PlayerStats.AttributeShinobi");
             // 
             // label4
             // 
@@ -292,7 +294,7 @@
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(37, 15);
             label4.TabIndex = 63;
-            label4.Text = "SOLO";
+            label4.Text = Localizer.T("PlayerStats.AttributeSolo");
             // 
             // label5
             // 
@@ -301,7 +303,7 @@
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(61, 15);
             label5.TabIndex = 64;
-            label5.Text = "ENGINEER";
+            label5.Text = Localizer.T("PlayerStats.AttributeEngineer");
             // 
             // label6
             // 
@@ -310,7 +312,7 @@
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(57, 15);
             label6.TabIndex = 65;
-            label6.Text = "REFLEXES";
+            label6.Text = Localizer.T("PlayerStats.Reflexes");
             // 
             // label7
             // 
@@ -319,7 +321,7 @@
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(38, 15);
             label7.TabIndex = 66;
-            label7.Text = "BODY";
+            label7.Text = Localizer.T("PlayerStats.Body");
             // 
             // label8
             // 
@@ -328,7 +330,7 @@
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(83, 15);
             label8.TabIndex = 67;
-            label8.Text = "INTELLIGENCE";
+            label8.Text = Localizer.T("PlayerStats.Intelligence");
             // 
             // label9
             // 
@@ -337,7 +339,7 @@
             label9.Name = "label9";
             label9.Size = new System.Drawing.Size(113, 15);
             label9.TabIndex = 68;
-            label9.Text = "TECHNICAL ABILITY";
+            label9.Text = Localizer.T("PlayerStats.TechnicalAbility");
             // 
             // label10
             // 
@@ -346,7 +348,7 @@
             label10.Name = "label10";
             label10.Size = new System.Drawing.Size(39, 15);
             label10.TabIndex = 69;
-            label10.Text = "COOL";
+            label10.Text = Localizer.T("PlayerStats.Cool");
             // 
             // label11
             // 
@@ -355,7 +357,7 @@
             label11.Name = "label11";
             label11.Size = new System.Drawing.Size(106, 15);
             label11.TabIndex = 70;
-            label11.Text = "ATTRIBUTE POINTS";
+            label11.Text = Localizer.T("PlayerStats.AttributePoints");
             // 
             // label12
             // 
@@ -364,7 +366,7 @@
             label12.Name = "label12";
             label12.Size = new System.Drawing.Size(77, 15);
             label12.TabIndex = 71;
-            label12.Text = "PERK POINTS";
+            label12.Text = Localizer.T("PlayerStats.PerkPoints");
             // 
             // label13
             // 
@@ -373,7 +375,7 @@
             label13.Name = "label13";
             label13.Size = new System.Drawing.Size(80, 15);
             label13.TabIndex = 72;
-            label13.Text = "RELIC POINTS";
+            label13.Text = Localizer.T("PlayerStats.RelicPoints");
             // 
             // label14
             // 
@@ -382,7 +384,7 @@
             label14.Name = "label14";
             label14.Size = new System.Drawing.Size(38, 15);
             label14.TabIndex = 73;
-            label14.Text = "LEVEL";
+            label14.Text = Localizer.T("PlayerStats.Level");
             // 
             // label15
             // 
@@ -391,7 +393,7 @@
             label15.Name = "label15";
             label15.Size = new System.Drawing.Size(76, 15);
             label15.TabIndex = 74;
-            label15.Text = "STREET CRED";
+            label15.Text = Localizer.T("PlayerStats.StreetCred");
             // 
             // PlayerStatsControl
             // 

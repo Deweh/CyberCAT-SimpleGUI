@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.ModSupport;
 using WolvenKit.RED4.Save;
 using WolvenKit.RED4.Save.Classes;
@@ -29,7 +30,7 @@ namespace CP2077SaveEditor.Views.Controls
         private Operation _itemOperation;
         private ItemData _itemHolder;
 
-        private const string SearchPlaceholder = "Search  (filters: name: type: id: slot: quantity: desc:)";
+        private static string SearchPlaceholder => Localizer.T("Inventory.SearchPlaceholder");
 
         private const ulong PlayerInventoryId = StashHelper.PlayerInventoryId;
         private const ulong CarStashInventoryId = StashHelper.CarStashInventoryId;
@@ -37,16 +38,16 @@ namespace CP2077SaveEditor.Views.Controls
 
         private readonly Dictionary<ulong, string> _inventoryNames = new()
         {
-            { 0x1, "V's Inventory" },
-            { 0xF4240, "Car Stash" },
-            { 0x895724, "Nomad Intro Items" },
-            { 0x895956, "Street Kid Intro Items" },
-            { 0x8959E8, "Corpo Intro Items" },
-            { 0x38E8D0C9F9A087AE, "Panam's Stash" },
-            { 0x6E48C594562422DE, "Judy's Stash" },
-            { 0x7901DE03D136A5AF, "V's Wardrobe" },
-            { 0xE5F556FCBB62A706, "V's Stash" },
-            { 0xEDAD8C9B086A615E, "River's Stash" }
+            { 0x1, Localizer.T("Inventory.ContainerPlayer") },
+            { 0xF4240, Localizer.T("Inventory.ContainerCarStash") },
+            { 0x895724, Localizer.T("Inventory.ContainerNomadIntro") },
+            { 0x895956, Localizer.T("Inventory.ContainerStreetKidIntro") },
+            { 0x8959E8, Localizer.T("Inventory.ContainerCorpoIntro") },
+            { 0x38E8D0C9F9A087AE, Localizer.T("Inventory.ContainerPanam") },
+            { 0x6E48C594562422DE, Localizer.T("Inventory.ContainerJudy") },
+            { 0x7901DE03D136A5AF, Localizer.T("Inventory.ContainerWardrobe") },
+            { 0xE5F556FCBB62A706, Localizer.T("Inventory.ContainerVStash") },
+            { 0xEDAD8C9B086A615E, Localizer.T("Inventory.ContainerRiver") }
         };
 
         public InventoryControl(MainForm parentForm)
@@ -91,12 +92,9 @@ namespace CP2077SaveEditor.Views.Controls
             var selectedRows = inventoryListView.SelectedVirtualItems();
             if (selectedRows.Count > 0)
             {
-                var prompt = $"Clear item flags from the {selectedRows.Count} selected item(s)?\r\n\r\n" +
-                             "Yes = Selected items only\r\n" +
-                             "No = All items across all inventories\r\n" +
-                             "Cancel = Abort";
+                var prompt = Localizer.T("Inventory.ClearFlagsSelectedPrompt", selectedRows.Count);
 
-                var result = MessageBox.Show(prompt, "Clear Item Flags", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                var result = MessageBox.Show(prompt, Localizer.T("Inventory.ClearItemFlags"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (result == DialogResult.Cancel)
                 {
                     return;
@@ -115,13 +113,13 @@ namespace CP2077SaveEditor.Views.Controls
                         }
                     }
 
-                    MessageBox.Show($"Cleared flags on {clearedCount} selected item(s).", "Clear Item Flags", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Localizer.T("Inventory.ClearedFlags", clearedCount), Localizer.T("Inventory.ClearItemFlags"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
             }
             else
             {
-                if (MessageBox.Show("Clear item flags (Quest Item / Not Unequippable) on ALL items across all inventories?", "Clear Item Flags", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                if (MessageBox.Show(Localizer.T("Inventory.ClearFlagsAllPrompt"), Localizer.T("Inventory.ClearItemFlags"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                 {
                     return;
                 }
@@ -135,14 +133,14 @@ namespace CP2077SaveEditor.Views.Controls
                     ChangeTracker.MarkChanged();
                 }
             }
-            MessageBox.Show("All item flags cleared.", "Clear Item Flags", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(Localizer.T("Inventory.AllFlagsCleared"), Localizer.T("Inventory.ClearItemFlags"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void containersListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Selected indices belong to the previous container's rows; drop them before switching.
             inventoryListView.SelectedIndices.Clear();
-            btn_MoveToStash.Text = GetSelectedContainerId() == PlayerInventoryId.ToString() ? "Move to Stash" : "Move to Inventory";
+            btn_MoveToStash.Text = GetSelectedContainerId() == PlayerInventoryId.ToString() ? Localizer.T("Inventory.MoveToStash") : Localizer.T("Inventory.MoveToInventory");
             btn_MoveToStash.Invalidate();
             inventoryListView.SelectedIndices.Clear();
 
@@ -371,13 +369,13 @@ namespace CP2077SaveEditor.Views.Controls
                 var hitTest = inventoryListView.HitTest(e.Location);
                 if (hitTest.Item != null)
                 {
-                    contextMenu.Items.Add("Cut", null, CutItem).Tag = hitTest.Item;
-                    contextMenu.Items.Add("Copy", null, CopyItem).Tag = hitTest.Item;
+                    contextMenu.Items.Add(Localizer.T("Common.Cut"), null, CutItem).Tag = hitTest.Item;
+                    contextMenu.Items.Add(Localizer.T("Common.Copy"), null, CopyItem).Tag = hitTest.Item;
                 }
 
                 if (_itemHolder != null)
                 {
-                    contextMenu.Items.Add("Paste").Click += PasteItem;
+                    contextMenu.Items.Add(Localizer.T("Common.Paste")).Click += PasteItem;
                 }
 
                 if (contextMenu.Items.Count > 0)
@@ -399,13 +397,13 @@ namespace CP2077SaveEditor.Views.Controls
                 {
                     if (selectedCount > 0)
                     {
-                        var moveText = selectedCount == 1 ? "Move to Stash" : $"Move {selectedCount} Items to Stash";
+                        var moveText = selectedCount == 1 ? Localizer.T("Inventory.MoveToStash") : Localizer.T("Inventory.MoveItemsToStash", selectedCount);
                         contextMenu.Items.Add(moveText, null, MoveSelectedToStash);
                     }
 
                     if (inventoryListView.VirtualListSize > 0)
                     {
-                        contextMenu.Items.Add(IsSearchActive() ? "Move All Listed Items to Stash" : "Move All to Stash", null, MoveAllToStash);
+                        contextMenu.Items.Add(IsSearchActive() ? Localizer.T("Inventory.MoveAllListedToStash") : Localizer.T("Inventory.MoveAllToStash"), null, MoveAllToStash);
                     }
 
                     if (contextMenu.Items.Count > 0)
@@ -420,16 +418,16 @@ namespace CP2077SaveEditor.Views.Controls
                     {
                         if (selectedCount > 0)
                         {
-                            var moveBackText = selectedCount == 1 ? "Move to V's Inventory" : $"Move {selectedCount} Items to V's Inventory";
+                            var moveBackText = selectedCount == 1 ? Localizer.T("Inventory.MoveToPlayerInventory") : Localizer.T("Inventory.MoveItemsToPlayerInventory", selectedCount);
                             contextMenu.Items.Add(moveBackText, null, MoveSelectedToInventory);
                         }
 
-                        var moveAllBackText = IsSearchActive() ? "Move All Listed Items to V's Inventory" : "Move All to V's Inventory";
+                        var moveAllBackText = IsSearchActive() ? Localizer.T("Inventory.MoveAllListedToPlayerInventory") : Localizer.T("Inventory.MoveAllToPlayerInventory");
                         contextMenu.Items.Add(moveAllBackText, null, MoveAllToInventory);
                         contextMenu.Items.Add(new ToolStripSeparator());
                     }
 
-                    contextMenu.Items.Add("Select All (Ctrl+A)", null, (_, _) => SelectAllInventoryItems());
+                    contextMenu.Items.Add(Localizer.T("Common.SelectAll"), null, (_, _) => SelectAllInventoryItems());
                 }
 
                 if (containerId == "1" && hitTest.Item != null && selectedCount == 1)
@@ -439,13 +437,13 @@ namespace CP2077SaveEditor.Views.Controls
 
                     if (equipSlot != null)
                     {
-                        var unequipItem = contextMenu.Items.Add("Unequip");
+                        var unequipItem = contextMenu.Items.Add(Localizer.T("Inventory.Unequip"));
                         unequipItem.Tag = equipSlot;
                         unequipItem.Click += UnequipInventoryItem;
                     }
                     else
                     {
-                        var equipIn = new ToolStripMenuItem("Equip in Slot");
+                        var equipIn = new ToolStripMenuItem(Localizer.T("Inventory.EquipInSlot"));
                         foreach (var area in _parentForm.ActiveSaveFile.GetEquipAreas())
                         {
                             int counter = 1;
@@ -463,9 +461,9 @@ namespace CP2077SaveEditor.Views.Controls
 
                 if (hitTest.Item != null)
                 {
-                    contextMenu.Items.Add(selectedCount > 1 ? $"Make {selectedCount} Items Tier 5++" : "Make Tier 5++", null, MakeSelectedMaxTier);
-                    contextMenu.Items.Add(selectedCount > 1 ? $"Set Quantity of {selectedCount} Items..." : "Set Quantity...", null, SetSelectedQuantity);
-                    contextMenu.Items.Add(selectedCount > 1 ? $"Delete {selectedCount} Items" : "Delete", null, DeleteInventoryItem);
+                    contextMenu.Items.Add(selectedCount > 1 ? Localizer.T("Inventory.MakeItemsTier", selectedCount) : Localizer.T("Inventory.MakeTier"), null, MakeSelectedMaxTier);
+                    contextMenu.Items.Add(selectedCount > 1 ? Localizer.T("Inventory.SetQuantityOfItems", selectedCount) : Localizer.T("Inventory.SetQuantityEllipsis"), null, SetSelectedQuantity);
+                    contextMenu.Items.Add(selectedCount > 1 ? Localizer.T("Inventory.DeleteItems", selectedCount) : Localizer.T("Inventory.Delete"), null, DeleteInventoryItem);
                 }
 
                 contextMenu.Show(Cursor.Position);
@@ -683,15 +681,15 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (allListedItems.Count == 0)
             {
-                MessageBox.Show("No stashable items available to move to Stash.", "Move to Stash", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localizer.T("Inventory.NoStashableItems"), Localizer.T("Inventory.MoveToStash"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             var prompt = IsSearchActive()
-                ? $"No items are selected. Do you want to move all {allListedItems.Count} stashable listed items to Stash?"
-                : $"No items are selected. Do you want to move all {allListedItems.Count} stashable items from V's Inventory to Stash?";
+                ? Localizer.T("Inventory.NoItemsSelectedMoveAllStashListed", allListedItems.Count)
+                : Localizer.T("Inventory.NoItemsSelectedMoveAllStash", allListedItems.Count);
 
-            if (MessageBox.Show(prompt, "Move to Stash", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show(prompt, Localizer.T("Inventory.MoveToStash"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 MoveItemsToStash(allListedItems);
             }
@@ -708,7 +706,7 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (items.Count == 0)
             {
-                MessageBox.Show("None of the selected items can be stacked.", "Set Quantity");
+                MessageBox.Show(Localizer.T("Inventory.NoneStackable"), Localizer.T("Inventory.SetQuantity"));
                 return;
             }
 
@@ -731,7 +729,7 @@ namespace CP2077SaveEditor.Views.Controls
         {
             using var dialog = new Form
             {
-                Text = "Set Quantity",
+                Text = Localizer.T("Inventory.SetQuantity"),
                 FormBorderStyle = FormBorderStyle.FixedToolWindow,
                 StartPosition = FormStartPosition.CenterParent,
                 ClientSize = new Size(220, 64),
@@ -747,7 +745,7 @@ namespace CP2077SaveEditor.Views.Controls
                 Location = new System.Drawing.Point(10, 10),
                 Width = 200
             };
-            var okButton = new Button { Text = "OK", DialogResult = DialogResult.OK, Location = new System.Drawing.Point(135, 36) };
+            var okButton = new Button { Text = Localizer.T("Common.OK"), DialogResult = DialogResult.OK, Location = new System.Drawing.Point(135, 36) };
 
             dialog.Controls.Add(input);
             dialog.Controls.Add(okButton);
@@ -784,17 +782,17 @@ namespace CP2077SaveEditor.Views.Controls
                 }
             }
 
-            var message = $"{updated} item(s) set to Tier 5++.";
+            var message = Localizer.T("Inventory.TierUpdated", updated);
             if (alreadyMax > 0)
             {
-                message += $"{Environment.NewLine}{alreadyMax} item(s) were already Tier 5++.";
+                message += Environment.NewLine + Localizer.T("Inventory.TierAlreadyMax", alreadyMax);
             }
             if (skipped > 0)
             {
-                message += $"{Environment.NewLine}{skipped} item(s) were skipped because they have no stat data (upgrade them in-game once to create it).";
+                message += Environment.NewLine + Localizer.T("Inventory.TierSkipped", skipped);
             }
 
-            MessageBox.Show(message, "Tier 5++");
+            MessageBox.Show(message, Localizer.T("Inventory.TierTitle"));
         }
 
         private void MoveSelectedToStash(object sender, EventArgs e)
@@ -817,15 +815,15 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (allListedItems.Count == 0)
             {
-                MessageBox.Show("No stashable items available to move to Stash.", "Move to Stash", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localizer.T("Inventory.NoStashableItems"), Localizer.T("Inventory.MoveToStash"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             var prompt = IsSearchActive()
-                ? $"Move all {allListedItems.Count} stashable listed items to Stash?"
-                : $"Move all {allListedItems.Count} stashable items from V's Inventory to Stash?";
+                ? Localizer.T("Inventory.MoveAllStashListedPrompt", allListedItems.Count)
+                : Localizer.T("Inventory.MoveAllStashPrompt", allListedItems.Count);
 
-            if (MessageBox.Show(prompt, "Move to Stash", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show(prompt, Localizer.T("Inventory.MoveToStash"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 MoveItemsToStash(allListedItems);
             }
@@ -843,13 +841,13 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (playerInventory == null)
             {
-                MessageBox.Show("Could not find V's Inventory in the active save file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Localizer.T("Inventory.CouldNotFindPlayerInventory"), Localizer.T("Common.Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (stashInventory == null)
             {
-                MessageBox.Show("Could not find or create Stash in the active save file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Localizer.T("Inventory.CouldNotFindStash"), Localizer.T("Common.Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -862,22 +860,22 @@ namespace CP2077SaveEditor.Views.Controls
             if (movedCount == 0)
             {
                 MessageBox.Show(
-                    "None of the selected items can be moved to Stash (Items such as Money, Grenades/Gadgets, Cyberware, Quickhacks/Mods, Consumables, and Quest items are skipped to prevent Stash bugs).",
-                    "Move to Stash",
+                    Localizer.T("Inventory.NoneMoveableToStash"),
+                    Localizer.T("Inventory.MoveToStash"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             else if (skippedCount > 0)
             {
                 MessageBox.Show(
-                    $"Moved {movedCount} item(s) to {stashDisplayName} ({skippedCount} non-stashable item(s) such as Money, Grenades, or Quest items were skipped).",
-                    "Move to Stash",
+                    Localizer.T("Inventory.MovedToStashSkipped", movedCount, stashDisplayName, skippedCount),
+                    Localizer.T("Inventory.MoveToStash"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show($"Moved {movedCount} item(s) to {stashDisplayName}.", "Move to Stash", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localizer.T("Inventory.MovedToStash", movedCount, stashDisplayName), Localizer.T("Inventory.MoveToStash"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -900,16 +898,16 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (allListedItems.Count == 0)
             {
-                MessageBox.Show("No items available to move to V's Inventory.", "Move to Inventory", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localizer.T("Inventory.NoItemsToInventory"), Localizer.T("Inventory.MoveToInventory"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            var containerName = containersListBox.SelectedItem?.ToString() ?? "Stash";
+            var containerName = containersListBox.SelectedItem?.ToString() ?? Localizer.T("Inventory.ContainerStash");
             var prompt = IsSearchActive()
-                ? $"Move all {allListedItems.Count} listed items from {containerName} to V's Inventory?"
-                : $"Move all {allListedItems.Count} items from {containerName} to V's Inventory?";
+                ? Localizer.T("Inventory.MoveAllListedPrompt", allListedItems.Count, containerName)
+                : Localizer.T("Inventory.MoveAllPrompt", allListedItems.Count, containerName);
 
-            if (MessageBox.Show(prompt, "Move to Inventory", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show(prompt, Localizer.T("Inventory.MoveToInventory"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 MoveItemsToInventory(allListedItems);
             }
@@ -933,13 +931,13 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (sourceInventory == null)
             {
-                MessageBox.Show("Could not find the selected container in the active save file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Localizer.T("Inventory.CouldNotFindContainer"), Localizer.T("Common.Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (playerInventory == null)
             {
-                MessageBox.Show("Could not find V's Inventory in the active save file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Localizer.T("Inventory.CouldNotFindPlayerInventory"), Localizer.T("Common.Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -951,14 +949,14 @@ namespace CP2077SaveEditor.Views.Controls
 
             if (movedCount > 0)
             {
-                MessageBox.Show($"Moved {movedCount} item(s) to V's Inventory.", "Move to Inventory", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localizer.T("Inventory.MovedToInventory", movedCount), Localizer.T("Inventory.MoveToInventory"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
         private SubInventory GetOrCreateStashInventory(out string stashDisplayName)
         {
             var stash = StashHelper.GetOrCreateStash(_parentForm.ActiveSaveFile, out var created);
-            stashDisplayName = stash != null ? _inventoryNames[stash.InventoryId] : "Stash";
+            stashDisplayName = stash != null ? _inventoryNames[stash.InventoryId] : Localizer.T("Inventory.ContainerStash");
 
             if (created && !containersListBox.Items.Contains(stashDisplayName))
             {

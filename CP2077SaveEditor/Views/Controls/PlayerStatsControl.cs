@@ -1,4 +1,5 @@
 ﻿using CP2077SaveEditor.Extensions;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using System;
 using System.Collections.Generic;
@@ -108,9 +109,9 @@ namespace CP2077SaveEditor.Views.Controls
                 _originalLifePath = playerData.LifePath;
 
                 lifePathBox.Items.Clear();
-                lifePathBox.Items.Add("Corporate");
-                lifePathBox.Items.Add("Nomad");
-                lifePathBox.Items.Add("StreetKid");
+                lifePathBox.Items.Add(Localizer.T("PlayerStats.LifePathCorporate"));
+                lifePathBox.Items.Add(Localizer.T("PlayerStats.LifePathNomad"));
+                lifePathBox.Items.Add(Localizer.T("PlayerStats.LifePathStreetKid"));
 
                 var vanillaIndex = (gamedataLifePath)playerData.LifePath switch
                 {
@@ -126,7 +127,7 @@ namespace CP2077SaveEditor.Views.Controls
                 }
                 else
                 {
-                    lifePathBox.Items.Add("Modded");
+                    lifePathBox.Items.Add(Localizer.T("PlayerStats.LifePathModded"));
                     lifePathBox.SelectedIndex = 3;
                 }
                 
@@ -253,14 +254,14 @@ namespace CP2077SaveEditor.Views.Controls
         {
             if (!Global.StatsSystemEnabled)
             {
-                MessageBox.Show("Stats system disabled.");
+                MessageBox.Show(Localizer.T("PlayerStats.StatsSystemDisabled"));
                 return null;
             }
 
             var statsMap = _parentForm.ActiveSaveFile.GetStatsFromEntityId(1);
             if (statsMap == null)
             {
-                if (MessageBox.Show("Player stats not found. Creating it can cause issues. Do you wish to continue?", "Warning", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                if (MessageBox.Show(Localizer.T("PlayerStats.PlayerStatsNotFound"), Localizer.T("Common.Warning"), MessageBoxButtons.YesNo) != DialogResult.Yes)
                 {
                     return null;
                 }
