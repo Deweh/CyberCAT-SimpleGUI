@@ -161,6 +161,7 @@ All user facing strings are localized:
   `AppearanceControl.cs` (+ their designers)
 - `Views/AddItem.cs`, `AddFact.cs`, `AddStat.cs`, `ItemDetails.cs`, `ModNodeDetails.cs`,
   `StatDetails.cs`, `AdvancedAppearanceDialog.cs`, `WrongDefaultDialog.cs` (+ their designers)
+- `Views/Controls/StatsControl.cs` (+ designer) and the appearance helper prompts
 - Sidebar menu labels (from `IGameControl.GameControlName` through the `Menu.*` keys)
 
 `Views/StatsForm.cs` and `Views/CraftingComponentsDialog.cs` contain no display text of their own.
