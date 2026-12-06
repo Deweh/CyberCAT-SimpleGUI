@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using CP2077SaveEditor.Localization;
 using System.Text.Json;
 using System.Windows.Forms;
 using CP2077SaveEditor.Utils;
@@ -31,7 +32,7 @@ namespace CP2077SaveEditor
             {
                 if (!uint.TryParse(factEntryBox.Text, out _))
                 {
-                    MessageBox.Show("Hash must be a valid 32-bit unsigned integer.");
+                    MessageBox.Show(Localizer.T("AddFact.HashInvalid"));
                     return;
                 }
                 activeSaveFile.AddFactByHash(uint.Parse(factEntryBox.Text), (uint)factValueUpDown.Value);
@@ -39,7 +40,7 @@ namespace CP2077SaveEditor
                 var factsList = JsonSerializer.Deserialize<Dictionary<uint, string>>(CP2077SaveEditor.Properties.Resources.Facts);
                 if (!factsList.Values.Contains(factEntryBox.Text))
                 {
-                    MessageBox.Show("Fact name '" + factEntryBox.Text + "' could not be found on the known facts list.");
+                    MessageBox.Show(Localizer.T("AddFact.FactNotFound", factEntryBox.Text));
                     return;
                 }
                 activeSaveFile.AddFactByName(factEntryBox.Text, (uint)factValueUpDown.Value);

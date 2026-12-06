@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views
 {
     partial class AddItem
     {
@@ -89,7 +91,7 @@
             lbl_Quantity.Name = "lbl_Quantity";
             lbl_Quantity.Size = new System.Drawing.Size(54, 13);
             lbl_Quantity.TabIndex = 4;
-            lbl_Quantity.Text = "Quantity:";
+            lbl_Quantity.Text = Localizer.T("Common.Quantity");
             //
             // num_Quantity
             //
@@ -110,7 +112,7 @@
             btn_Add.Name = "btn_Add";
             btn_Add.Size = new System.Drawing.Size(75, 23);
             btn_Add.TabIndex = 6;
-            btn_Add.Text = "Add";
+            btn_Add.Text = Localizer.T("Common.Add");
             btn_Add.UseVisualStyleBackColor = true;
             btn_Add.Click += btn_Add_Click;
             //

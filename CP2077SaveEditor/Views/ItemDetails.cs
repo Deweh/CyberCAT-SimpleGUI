@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using WolvenKit.RED4.Archive.Buffer;
 using WolvenKit.RED4.Types;
 using static WolvenKit.RED4.Types.Enums;
@@ -175,7 +176,7 @@ namespace CP2077SaveEditor
         {
             if (!Global.StatsSystemEnabled)
             {
-                MessageBox.Show("Stats system disabled.");
+                MessageBox.Show(Localizer.T("ItemDetails.StatsDisabled"));
                 this.Close();
             }
 
@@ -215,7 +216,7 @@ namespace CP2077SaveEditor
             var statData = activeSaveFile.GetStatsFromItemId(activeItem.ItemInfo.ItemId);
             if (statData == null)
             {
-                MessageBox.Show("Item has no stat data. To fix this, please upgrade the item in-game at least once.", "Notice");
+                MessageBox.Show(Localizer.T("ItemDetails.NoStatDataHint"), Localizer.T("Common.Notice"));
             }
             else
             {
@@ -344,7 +345,7 @@ namespace CP2077SaveEditor
         {
             if (modsTreeView.SelectedNode == null)
             {
-                MessageBox.Show("Must select parent node.");
+                MessageBox.Show(Localizer.T("ItemDetails.MustSelectParent"));
             }
             else
             {

@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class ItemDetails
@@ -81,7 +83,7 @@ namespace CP2077SaveEditor
             basicInfoGroupBox.Size = new System.Drawing.Size(432, 64);
             basicInfoGroupBox.TabIndex = 0;
             basicInfoGroupBox.TabStop = false;
-            basicInfoGroupBox.Text = "Basic Info";
+            basicInfoGroupBox.Text = Localizer.T("ItemDetails.BasicInfo");
             // 
             // quantityUpDown
             // 
@@ -98,7 +100,7 @@ namespace CP2077SaveEditor
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(54, 13);
             label1.TabIndex = 0;
-            label1.Text = "Quantity:";
+            label1.Text = Localizer.T("Common.Quantity");
             // 
             // modsTreeView
             // 
@@ -117,7 +119,7 @@ namespace CP2077SaveEditor
             quickActionsGroupBox.Size = new System.Drawing.Size(432, 57);
             quickActionsGroupBox.TabIndex = 4;
             quickActionsGroupBox.TabStop = false;
-            quickActionsGroupBox.Text = "Quick Actions";
+            quickActionsGroupBox.Text = Localizer.T("ItemDetails.QuickActions");
             // 
             // pasteLegendaryIdButton
             // 
@@ -130,7 +132,7 @@ namespace CP2077SaveEditor
             pasteLegendaryIdButton.Name = "pasteLegendaryIdButton";
             pasteLegendaryIdButton.Size = new System.Drawing.Size(200, 24);
             pasteLegendaryIdButton.TabIndex = 2;
-            pasteLegendaryIdButton.Text = "Make Tier 5++";
+            pasteLegendaryIdButton.Text = Localizer.T("ItemDetails.MakeTier");
             pasteLegendaryIdButton.TextColor = System.Drawing.SystemColors.ControlText;
             pasteLegendaryIdButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             pasteLegendaryIdButton.Click += pasteLegendaryIdButton_Click;
@@ -142,7 +144,7 @@ namespace CP2077SaveEditor
             questItemCheckBox.Name = "questItemCheckBox";
             questItemCheckBox.Size = new System.Drawing.Size(92, 17);
             questItemCheckBox.TabIndex = 3;
-            questItemCheckBox.Text = "Is Quest Item";
+            questItemCheckBox.Text = Localizer.T("ItemDetails.IsQuestItem");
             questItemCheckBox.UseVisualStyleBackColor = true;
             // 
             // flagsGroupBox
@@ -154,7 +156,7 @@ namespace CP2077SaveEditor
             flagsGroupBox.Size = new System.Drawing.Size(432, 50);
             flagsGroupBox.TabIndex = 5;
             flagsGroupBox.TabStop = false;
-            flagsGroupBox.Text = "Flags";
+            flagsGroupBox.Text = Localizer.T("Common.Flags");
             // 
             // unknownFlag1CheckBox
             // 
@@ -163,7 +165,7 @@ namespace CP2077SaveEditor
             unknownFlag1CheckBox.Name = "unknownFlag1CheckBox";
             unknownFlag1CheckBox.Size = new System.Drawing.Size(133, 17);
             unknownFlag1CheckBox.TabIndex = 4;
-            unknownFlag1CheckBox.Text = "Is Not Unequippable";
+            unknownFlag1CheckBox.Text = Localizer.T("ItemDetails.IsNotUnequippable");
             unknownFlag1CheckBox.UseVisualStyleBackColor = true;
             // 
             // detailsTabControl
@@ -187,7 +189,7 @@ namespace CP2077SaveEditor
             statsTab.Padding = new System.Windows.Forms.Padding(3);
             statsTab.Size = new System.Drawing.Size(424, 330);
             statsTab.TabIndex = 1;
-            statsTab.Text = "Stats";
+            statsTab.Text = Localizer.T("ItemDetails.Stats");
             statsTab.UseVisualStyleBackColor = true;
             // 
             // statsPlaceholderTab
@@ -199,7 +201,7 @@ namespace CP2077SaveEditor
             statsPlaceholderTab.Name = "statsPlaceholderTab";
             statsPlaceholderTab.Size = new System.Drawing.Size(424, 328);
             statsPlaceholderTab.TabIndex = 2;
-            statsPlaceholderTab.Text = "Stats";
+            statsPlaceholderTab.Text = Localizer.T("ItemDetails.Stats");
             statsPlaceholderTab.UseVisualStyleBackColor = true;
             // 
             // label4
@@ -209,7 +211,7 @@ namespace CP2077SaveEditor
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(362, 26);
             label4.TabIndex = 2;
-            label4.Text = "Note: This feature is in beta and has only been tested on clothes and\r\nweapons. Using it on other items may cause corruption.";
+            label4.Text = Localizer.T("ItemDetails.BetaNote");
             label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label3
@@ -219,7 +221,7 @@ namespace CP2077SaveEditor
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(335, 13);
             label3.TabIndex = 1;
-            label3.Text = "This item has no stat data, but a new entry can be created for it.";
+            label3.Text = Localizer.T("ItemDetails.NoStatData");
             // 
             // createStatDataButton
             // 
@@ -232,7 +234,7 @@ namespace CP2077SaveEditor
             createStatDataButton.Name = "createStatDataButton";
             createStatDataButton.Size = new System.Drawing.Size(200, 32);
             createStatDataButton.TabIndex = 0;
-            createStatDataButton.Text = "Create Stat Entry";
+            createStatDataButton.Text = Localizer.T("ItemDetails.CreateStatEntry");
             createStatDataButton.TextColor = System.Drawing.SystemColors.ControlText;
             createStatDataButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             createStatDataButton.Click += createStatDataButton_Click;
@@ -253,7 +255,7 @@ namespace CP2077SaveEditor
             additionalInfoTab.Padding = new System.Windows.Forms.Padding(3);
             additionalInfoTab.Size = new System.Drawing.Size(424, 328);
             additionalInfoTab.TabIndex = 3;
-            additionalInfoTab.Text = "Additional Info";
+            additionalInfoTab.Text = Localizer.T("ItemDetails.AdditionalInfo");
             additionalInfoTab.UseVisualStyleBackColor = true;
             // 
             // btn_MaxLevel
@@ -267,7 +269,7 @@ namespace CP2077SaveEditor
             btn_MaxLevel.Name = "btn_MaxLevel";
             btn_MaxLevel.Size = new System.Drawing.Size(45, 22);
             btn_MaxLevel.TabIndex = 36;
-            btn_MaxLevel.Text = "None";
+            btn_MaxLevel.Text = Localizer.T("Common.None");
             btn_MaxLevel.TextColor = System.Drawing.SystemColors.ControlText;
             btn_MaxLevel.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_MaxLevel.Click += btn_MaxLevel_Click;
@@ -286,7 +288,7 @@ namespace CP2077SaveEditor
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(82, 13);
             label8.TabIndex = 39;
-            label8.Text = "RequiredLevel:";
+            label8.Text = Localizer.T("ItemDetails.RequiredLevel");
             // 
             // unknown1Box
             // 
@@ -302,7 +304,7 @@ namespace CP2077SaveEditor
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(113, 13);
             label5.TabIndex = 37;
-            label5.Text = "Unknown 1 (UInt32):";
+            label5.Text = Localizer.T("ItemDetails.Unknown1");
             // 
             // txt_LootItemName
             // 
@@ -319,7 +321,7 @@ namespace CP2077SaveEditor
             lbl_LootItemName.Name = "lbl_LootItemName";
             lbl_LootItemName.Size = new System.Drawing.Size(87, 13);
             lbl_LootItemName.TabIndex = 34;
-            lbl_LootItemName.Text = "LootItem Name:";
+            lbl_LootItemName.Text = Localizer.T("ItemDetails.LootItemName");
             // 
             // lbl_LootItemId
             // 
@@ -328,7 +330,7 @@ namespace CP2077SaveEditor
             lbl_LootItemId.Name = "lbl_LootItemId";
             lbl_LootItemId.Size = new System.Drawing.Size(69, 13);
             lbl_LootItemId.TabIndex = 33;
-            lbl_LootItemId.Text = "LootItem ID:";
+            lbl_LootItemId.Text = Localizer.T("ItemDetails.LootItemId");
             // 
             // txt_LootItemId
             // 
@@ -348,7 +350,7 @@ namespace CP2077SaveEditor
             modInfoTab.Padding = new System.Windows.Forms.Padding(3);
             modInfoTab.Size = new System.Drawing.Size(424, 328);
             modInfoTab.TabIndex = 0;
-            modInfoTab.Text = "Mods/Special";
+            modInfoTab.Text = Localizer.T("ItemDetails.ModsSpecial");
             modInfoTab.UseVisualStyleBackColor = true;
             // 
             // newModNodeButton
@@ -362,7 +364,7 @@ namespace CP2077SaveEditor
             newModNodeButton.Name = "newModNodeButton";
             newModNodeButton.Size = new System.Drawing.Size(92, 20);
             newModNodeButton.TabIndex = 7;
-            newModNodeButton.Text = "+ New Node";
+            newModNodeButton.Text = Localizer.T("ItemDetails.NewNode");
             newModNodeButton.TextColor = System.Drawing.SystemColors.ControlText;
             newModNodeButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             newModNodeButton.Click += newModNodeButton_Click;
@@ -378,7 +380,7 @@ namespace CP2077SaveEditor
             deleteModNodeButton.Name = "deleteModNodeButton";
             deleteModNodeButton.Size = new System.Drawing.Size(93, 20);
             deleteModNodeButton.TabIndex = 6;
-            deleteModNodeButton.Text = "- Delete Node";
+            deleteModNodeButton.Text = Localizer.T("ItemDetails.DeleteNode");
             deleteModNodeButton.TextColor = System.Drawing.SystemColors.ControlText;
             deleteModNodeButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             deleteModNodeButton.Click += deleteModNodeButton_Click;
@@ -395,7 +397,7 @@ namespace CP2077SaveEditor
             closeButton.Name = "closeButton";
             closeButton.Size = new System.Drawing.Size(104, 26);
             closeButton.TabIndex = 3;
-            closeButton.Text = "Close";
+            closeButton.Text = Localizer.T("Common.Close");
             closeButton.TextColor = System.Drawing.SystemColors.ControlText;
             closeButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             closeButton.Click += closeButton_Click;
@@ -412,7 +414,7 @@ namespace CP2077SaveEditor
             applyButton.Name = "applyButton";
             applyButton.Size = new System.Drawing.Size(104, 26);
             applyButton.TabIndex = 2;
-            applyButton.Text = "Apply";
+            applyButton.Text = Localizer.T("Common.Apply");
             applyButton.TextColor = System.Drawing.SystemColors.ControlText;
             applyButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             applyButton.Click += applyButton_Click;

@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class ModNodeDetails
@@ -63,7 +65,7 @@ namespace CP2077SaveEditor
             lbl_AttachmentName.Name = "lbl_AttachmentName";
             lbl_AttachmentName.Size = new System.Drawing.Size(101, 13);
             lbl_AttachmentName.TabIndex = 0;
-            lbl_AttachmentName.Text = "Attachment Name:";
+            lbl_AttachmentName.Text = Localizer.T("ModNodeDetails.AttachmentName");
             // 
             // txt_AttachmentId
             // 
@@ -80,7 +82,7 @@ namespace CP2077SaveEditor
             lbl_ModName.Name = "lbl_ModName";
             lbl_ModName.Size = new System.Drawing.Size(66, 13);
             lbl_ModName.TabIndex = 3;
-            lbl_ModName.Text = "Mod Name:";
+            lbl_ModName.Text = Localizer.T("ModNodeDetails.ModName");
             // 
             // txt_ModId
             // 
@@ -101,7 +103,7 @@ namespace CP2077SaveEditor
             applyCloseButton.Name = "applyCloseButton";
             applyCloseButton.Size = new System.Drawing.Size(350, 25);
             applyCloseButton.TabIndex = 9;
-            applyCloseButton.Text = "Apply && Close";
+            applyCloseButton.Text = Localizer.T("Common.ApplyClose");
             applyCloseButton.TextColor = System.Drawing.SystemColors.ControlText;
             applyCloseButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             applyCloseButton.Click += applyCloseButton_Click;
@@ -120,7 +122,7 @@ namespace CP2077SaveEditor
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(113, 13);
             label4.TabIndex = 10;
-            label4.Text = "Unknown 1 (UInt32):";
+            label4.Text = Localizer.T("ModNodeDetails.Unknown1");
             // 
             // unknown2Box
             // 
@@ -136,7 +138,7 @@ namespace CP2077SaveEditor
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(113, 13);
             label6.TabIndex = 13;
-            label6.Text = "Unknown 2 (UInt32):";
+            label6.Text = Localizer.T("ModNodeDetails.Unknown2");
             // 
             // unknown3Box
             // 
@@ -152,7 +154,7 @@ namespace CP2077SaveEditor
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(82, 13);
             label8.TabIndex = 16;
-            label8.Text = "RequiredLevel:";
+            label8.Text = Localizer.T("ModNodeDetails.RequiredLevel");
             // 
             // lbl_AttachmentId
             // 
@@ -161,7 +163,7 @@ namespace CP2077SaveEditor
             lbl_AttachmentId.Name = "lbl_AttachmentId";
             lbl_AttachmentId.Size = new System.Drawing.Size(83, 13);
             lbl_AttachmentId.TabIndex = 19;
-            lbl_AttachmentId.Text = "Attachment ID:";
+            lbl_AttachmentId.Text = Localizer.T("ModNodeDetails.AttachmentId");
             // 
             // lbl_ModId
             // 
@@ -170,7 +172,7 @@ namespace CP2077SaveEditor
             lbl_ModId.Name = "lbl_ModId";
             lbl_ModId.Size = new System.Drawing.Size(48, 13);
             lbl_ModId.TabIndex = 20;
-            lbl_ModId.Text = "Mod ID:";
+            lbl_ModId.Text = Localizer.T("ModNodeDetails.ModId");
             // 
             // label7
             // 
@@ -179,7 +181,7 @@ namespace CP2077SaveEditor
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(35, 13);
             label7.TabIndex = 21;
-            label7.Text = "Stats:";
+            label7.Text = Localizer.T("ModNodeDetails.Stats");
             // 
             // resolvedItemLabel
             // 
@@ -189,7 +191,7 @@ namespace CP2077SaveEditor
             resolvedItemLabel.Size = new System.Drawing.Size(35, 13);
             resolvedItemLabel.TabIndex = 22;
             resolvedItemLabel.TabStop = true;
-            resolvedItemLabel.Text = "None";
+            resolvedItemLabel.Text = Localizer.T("Common.None");
             resolvedItemLabel.LinkClicked += resolvedItemLabel_LinkClicked;
             // 
             // unknown4Box
@@ -206,7 +208,7 @@ namespace CP2077SaveEditor
             label9.Name = "label9";
             label9.Size = new System.Drawing.Size(100, 13);
             label9.TabIndex = 23;
-            label9.Text = "AppearanceName:";
+            label9.Text = Localizer.T("ModNodeDetails.AppearanceName");
             // 
             // lbl_LootItemId
             // 
@@ -215,7 +217,7 @@ namespace CP2077SaveEditor
             lbl_LootItemId.Name = "lbl_LootItemId";
             lbl_LootItemId.Size = new System.Drawing.Size(69, 13);
             lbl_LootItemId.TabIndex = 26;
-            lbl_LootItemId.Text = "LootItem ID:";
+            lbl_LootItemId.Text = Localizer.T("ModNodeDetails.LootItemId");
             // 
             // txt_LootItemId
             // 
@@ -232,7 +234,7 @@ namespace CP2077SaveEditor
             lbl_LootItemName.Name = "lbl_LootItemName";
             lbl_LootItemName.Size = new System.Drawing.Size(87, 13);
             lbl_LootItemName.TabIndex = 28;
-            lbl_LootItemName.Text = "LootItem Name:";
+            lbl_LootItemName.Text = Localizer.T("ModNodeDetails.LootItemName");
             // 
             // btn_MaxLevel
             // 
@@ -245,7 +247,7 @@ namespace CP2077SaveEditor
             btn_MaxLevel.Name = "btn_MaxLevel";
             btn_MaxLevel.Size = new System.Drawing.Size(45, 22);
             btn_MaxLevel.TabIndex = 10;
-            btn_MaxLevel.Text = "None";
+            btn_MaxLevel.Text = Localizer.T("Common.None");
             btn_MaxLevel.TextColor = System.Drawing.SystemColors.ControlText;
             btn_MaxLevel.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_MaxLevel.Click += btn_MaxLevel_Click;
