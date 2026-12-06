@@ -10,6 +10,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.ModSupport;
 using CP2077SaveEditor.Utils;
 using CP2077SaveEditor.Views.Controls;
@@ -68,7 +69,7 @@ namespace CP2077SaveEditor.Views
             _baseTitle = Text;
             tssl_Info.Text = UpdateChecker.CurrentVersionText;
             tssl_Info.IsLink = true;
-            tssl_Info.ToolTipText = "Open the releases page";
+            tssl_Info.ToolTipText = Localizer.T("App.Update.OpenReleasesPage");
             tssl_Info.Click += (_, _) => Process.Start(new ProcessStartInfo(_infoLink) { UseShellExecute = true });
             ChangeTracker.Changed += (_, _) => this.InvokeIfRequired(UpdateTitle);
             ChangeTracker.Edited += (_, _) => this.InvokeIfRequired(OnEdited);
@@ -97,13 +98,13 @@ namespace CP2077SaveEditor.Views
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            SetStatus("Init...");
+            SetStatus(Localizer.T("App.Status.Init"));
 
             await Init();
 
             openSaveButton.Enabled = true;
 
-            SetStatus("Idle");
+            SetStatus(Localizer.T("App.Status.Idle"));
 
             if (AppConfig.CheckForUpdates)
             {
@@ -119,8 +120,8 @@ namespace CP2077SaveEditor.Views
                 return;
             }
 
-            tssl_Info.Text = $"{UpdateChecker.CurrentVersionText} - update available: {newerRelease}";
-            tssl_Info.ToolTipText = "Open the download page";
+            tssl_Info.Text = Localizer.T("App.Update.Available", UpdateChecker.CurrentVersionText, newerRelease);
+            tssl_Info.ToolTipText = Localizer.T("App.Update.OpenDownloadPage");
             _infoLink = UpdateChecker.ReleasePage(newerRelease);
         }
 
@@ -155,7 +156,9 @@ namespace CP2077SaveEditor.Views
             userControl.Dock = DockStyle.Fill;
             Theme.Apply(userControl);
 
-            var button = sm_Menu.AddButton(gc.GameControlName, gc.Icon, (_, _) => { SwitchPanel(userControl); });
+            // The menu shows a translated name; GameControlName stays untouched, it is also used as an internal key
+            var menuTitle = Localizer.T("Menu." + gc.GameControlName.Replace(" ", string.Empty));
+            var button = sm_Menu.AddButton(menuTitle, gc.Icon, (_, _) => { SwitchPanel(userControl); });
             _pageButtons[userControl] = button;
             if (isLandingPage)
             {
@@ -253,7 +256,7 @@ namespace CP2077SaveEditor.Views
             _undoPending = false;
             _undoTimer.Stop();
 
-            SetStatus("Loading save...");
+            SetStatus(Localizer.T("App.Status.LoadingSave"));
             tspb_Busy.Visible = true;
 
             var status = EFileReadErrorCodes.NoCSav;
@@ -295,9 +298,10 @@ namespace CP2077SaveEditor.Views
                             {
                                 _isReadOnly = true;
                                 MessageBox.Show(
-                                    $"This save is from game version {FormatGameVersion(gameVersion.Value)}, but this editor only supports up to {FormatGameVersion(MaxSupportedGameVersion)}.{Environment.NewLine}{Environment.NewLine}" +
-                                    "Saving it could silently drop data the editor doesn't understand (e.g. item stats), so the save was opened in read-only mode.",
-                                    "Unsupported game version", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    Localizer.T("Save.NewerVersionWarning", FormatGameVersion(gameVersion.Value), FormatGameVersion(MaxSupportedGameVersion)) +
+                                    Environment.NewLine + Environment.NewLine +
+                                    Localizer.T("Save.ReadOnlyNotice"),
+                                    Localizer.T("Save.UnsupportedGameVersion"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                 break;
                             }
 
@@ -315,19 +319,19 @@ namespace CP2077SaveEditor.Views
                             });
                             break;
                         case EFileReadErrorCodes.NoCSav:
-                            MessageBox.Show("Failed to parse save file: File contains invalid data");
+                            MessageBox.Show(Localizer.T("Save.InvalidData"));
                             return;
                         case EFileReadErrorCodes.UnsupportedVersion:
                             MessageBox.Show(
-                                $"Failed to parse save file: Game version {(gameVersion.HasValue ? FormatGameVersion(gameVersion.Value) : "unknown")} is not supported!{Environment.NewLine}" +
-                                "Only saves from game version 2.0 or newer can be edited.");
+                                Localizer.T("Save.GameVersionNotSupported", gameVersion.HasValue ? FormatGameVersion(gameVersion.Value) : Localizer.T("Save.Unknown")) +
+                                Environment.NewLine + Localizer.T("Save.Only20"));
                             return;
                         default:
                             throw new ArgumentOutOfRangeException();
                     }
                 });
 
-                _saveName = Path.GetFileName(Path.GetDirectoryName(savePath)) + (_isReadOnly ? " (read-only)" : "");
+                _saveName = Path.GetFileName(Path.GetDirectoryName(savePath)) + (_isReadOnly ? Localizer.T("App.ReadOnlySuffix") : "");
                 UpdateTitle();
 
                 GC.Collect();
@@ -337,17 +341,17 @@ namespace CP2077SaveEditor.Views
                 // Don't leave the editor enabled on a half-loaded save
                 status = EFileReadErrorCodes.NoCSav;
 
-                var versionInfo = gameVersion.HasValue ? FormatGameVersion(gameVersion.Value) : "unknown";
+                var versionInfo = gameVersion.HasValue ? FormatGameVersion(gameVersion.Value) : Localizer.T("Save.Unknown");
                 var logFile = Logger.Error(
                     $"Failed to load save: {savePath}{Environment.NewLine}" +
                     $"Game version: {versionInfo} (editor supports up to {FormatGameVersion(MaxSupportedGameVersion)})", e);
 
-                MessageBox.Show("Failed to parse save file:" + Environment.NewLine +
+                MessageBox.Show(Localizer.T("Save.ParseFailed") + Environment.NewLine +
                                 e.Message + GetLoadErrorHint(e, gameVersion) + Environment.NewLine + Environment.NewLine +
-                                "Details were written to:" + Environment.NewLine + logFile);
+                                Localizer.T("App.DetailsWrittenTo") + Environment.NewLine + logFile);
             }
 
-            SetStatus("Idle");
+            SetStatus(Localizer.T("App.Status.Idle"));
             tspb_Busy.Visible = false;
 
             openSaveButton.Enabled = true;
@@ -373,22 +377,20 @@ namespace CP2077SaveEditor.Views
         {
             if (gameVersion / 100 > MaxSupportedGameVersion / 100)
             {
-                return $"{Environment.NewLine}{Environment.NewLine}This save is from game version {FormatGameVersion(gameVersion.Value)}, which is newer than this editor supports ({FormatGameVersion(MaxSupportedGameVersion)}). " +
-                       "Check for an updated version of the editor.";
+                return Environment.NewLine + Environment.NewLine +
+                       Localizer.T("Save.NewerVersionHint", FormatGameVersion(gameVersion.Value), FormatGameVersion(MaxSupportedGameVersion));
             }
 
             // kraken.dll decompresses saves. When it's missing, it was usually not extracted or was quarantined by antivirus.
             if (e is DllNotFoundException)
             {
-                return $"{Environment.NewLine}{Environment.NewLine}A library the editor needs (kraken.dll) could not be loaded. Extract the whole zip into a folder, " +
-                       "check that kraken.dll is next to CP2077SaveEditor.exe, and check whether your antivirus quarantined it.";
+                return Environment.NewLine + Environment.NewLine + Localizer.T("Save.MissingKraken");
             }
 
             // WolvenKit reports unknown enums/classes like: CEnum "gamedataStatType.ItemTierQuality" could not be found!
             if (e.Message.Contains("could not be found", StringComparison.OrdinalIgnoreCase))
             {
-                return $"{Environment.NewLine}{Environment.NewLine}The save contains data the editor doesn't know about, usually added by a game mod. " +
-                       "Loading saves with this data is currently not supported. See \"Known Issues\" on Nexus mods.";
+                return Environment.NewLine + Environment.NewLine + Localizer.T("Save.UnknownModData");
             }
 
             return "";
@@ -431,7 +433,7 @@ namespace CP2077SaveEditor.Views
 
             if (fileDirectory == initialDirectory)
             {
-                MessageBox.Show("Saving into the root folder isn't allowed");
+                MessageBox.Show(Localizer.T("Save.RootFolderNotAllowed"));
                 return;
             }
 
@@ -506,21 +508,21 @@ namespace CP2077SaveEditor.Views
             }
 
             _undoTimer.Stop();
-            SetStatus("Creating undo point...");
+            SetStatus(Localizer.T("App.Status.CreatingUndoPoint"));
             statusStrip1.Update();
             Cursor = Cursors.WaitCursor;
             try
             {
                 _undoHistory.Push(SerializeSave());
                 _undoPending = false;
-                SetStatus("Idle (Ctrl+Z to undo)");
+                SetStatus(Localizer.T("App.Status.IdleUndo"));
             }
             catch (Exception e)
             {
                 // Undo is a convenience; the save itself is untouched
                 Logger.Error("Unable to create an undo point", e);
                 _undoPending = false;
-                SetStatus("Idle");
+                SetStatus(Localizer.T("App.Status.Idle"));
             }
             finally
             {
@@ -546,11 +548,11 @@ namespace CP2077SaveEditor.Views
             var state = redo ? _undoHistory.Redo() : _undoHistory.Undo();
             if (state == null)
             {
-                SetStatus(redo ? "Nothing to redo" : "Nothing to undo");
+                SetStatus(redo ? Localizer.T("Save.NothingToRedo") : Localizer.T("Save.NothingToUndo"));
                 return;
             }
 
-            await RestoreState(state, redo ? "Redoing..." : "Undoing...");
+            await RestoreState(state, redo ? Localizer.T("App.Status.Redoing") : Localizer.T("App.Status.Undoing"));
         }
 
         /// <summary>
@@ -572,7 +574,7 @@ namespace CP2077SaveEditor.Views
                     using var reader = new CyberpunkSaveReader(stream);
                     if (reader.ReadFile(out var save) != EFileReadErrorCodes.NoError)
                     {
-                        throw new InvalidDataException("The recorded state could not be read back");
+                        throw new InvalidDataException(Localizer.T("Save.RecordedStateUnreadable"));
                     }
 
                     ActiveSaveFile = new SaveFileHelper
@@ -591,15 +593,15 @@ namespace CP2077SaveEditor.Views
                     ChangeTracker.MarkChanged();
                 }
 
-                SetStatus(_undoHistory.CanUndo ? "Idle (Ctrl+Z to undo, Ctrl+Y to redo)" : "Idle (Ctrl+Y to redo)");
+                SetStatus(_undoHistory.CanUndo ? Localizer.T("App.Status.IdleUndoRedo") : Localizer.T("App.Status.IdleRedo"));
             }
             catch (Exception e)
             {
                 IsLoaded = previous != null;
                 var logFile = Logger.Error("Undo/redo failed", e);
-                MessageBox.Show($"Undo failed, the save was left as it was.{Environment.NewLine}{Environment.NewLine}Details were written to:{Environment.NewLine}{logFile}",
-                    "Undo", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                SetStatus("Idle");
+                MessageBox.Show($"{Localizer.T("Save.UndoFailed")}{Environment.NewLine}{Environment.NewLine}{Localizer.T("App.DetailsWrittenTo")}{Environment.NewLine}{logFile}",
+                    Localizer.T("Common.Undo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SetStatus(Localizer.T("App.Status.Idle"));
             }
             finally
             {
@@ -627,7 +629,7 @@ namespace CP2077SaveEditor.Views
             var tempFileName = fileName + ".tmp";
             var success = false;
 
-            SetStatus("Saving...");
+            SetStatus(Localizer.T("App.Status.Saving"));
             _isSaving = true;
 
             try
@@ -637,7 +639,7 @@ namespace CP2077SaveEditor.Views
                 // Write to a temporary file first, so a failed save never touches the original
                 await File.WriteAllBytesAsync(tempFileName, data);
 
-                SetStatus("Verifying...");
+                SetStatus(Localizer.T("App.Status.Verifying"));
                 await Task.Run(() => VerifySaveFile(tempFileName));
 
                 if (File.Exists(fileName))
@@ -661,7 +663,7 @@ namespace CP2077SaveEditor.Views
                     }
                     else
                     {
-                        MessageBox.Show("Error while saving file: metadata.9.json could not be found.");
+                        MessageBox.Show(Localizer.T("Save.MetadataMissing"));
                     }
                 }
 
@@ -674,7 +676,7 @@ namespace CP2077SaveEditor.Views
                     }
                     else
                     {
-                        MessageBox.Show("Error while saving file: screenshot.png could not be found.");
+                        MessageBox.Show(Localizer.T("Save.ScreenshotMissing"));
                     }
                 }
 
@@ -711,14 +713,14 @@ namespace CP2077SaveEditor.Views
                 }
 
                 var logFile = Logger.Error($"Failed to save: {fileName}", err);
-                MessageBox.Show("Failed to save changes: " + err.Message + Environment.NewLine + Environment.NewLine +
-                                "Details were written to:" + Environment.NewLine + logFile);
+                MessageBox.Show(Localizer.T("Save.FailedToSaveChanges", err.Message) + Environment.NewLine + Environment.NewLine +
+                                Localizer.T("App.DetailsWrittenTo") + Environment.NewLine + logFile);
             }
 
             SetUiEnabled(true);
 
             _isSaving = false;
-            SetStatus(success ? "File saved." : "Save failed.");
+            SetStatus(success ? Localizer.T("Save.Saved") : Localizer.T("Save.Failed"));
 
             GC.Collect();
 
@@ -735,7 +737,7 @@ namespace CP2077SaveEditor.Views
             var status = reader.ReadFile(out _);
             if (status != EFileReadErrorCodes.NoError)
             {
-                throw new InvalidDataException($"The written save could not be read back ({status}). The original save was not modified.");
+                throw new InvalidDataException(Localizer.T("Save.ReadBackFailed", status));
             }
         }
 
@@ -781,7 +783,7 @@ namespace CP2077SaveEditor.Views
             }
 
             SetUiEnabled(false);
-            SetStatus("Checking for unsaved changes...");
+            SetStatus(Localizer.T("App.Status.CheckingUnsavedChanges"));
             _isCheckingChanges = true;
 
             byte[] currentHash;
@@ -797,7 +799,7 @@ namespace CP2077SaveEditor.Views
 
             _isCheckingChanges = false;
             SetUiEnabled(true);
-            SetStatus("Idle");
+            SetStatus(Localizer.T("App.Status.Idle"));
 
             if (currentHash != null && currentHash.AsSpan().SequenceEqual(_savedStateHash))
             {
@@ -806,7 +808,7 @@ namespace CP2077SaveEditor.Views
                 return true;
             }
 
-            var result = MessageBox.Show("There are unsaved changes. Do you want to save them first?", "Unsaved changes", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+            var result = MessageBox.Show(Localizer.T("Save.UnsavedChangesPrompt"), Localizer.T("Save.UnsavedChangesTitle"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
             {
                 return await SaveToDirectory(Path.GetDirectoryName(_activeSavePath));
@@ -819,7 +821,7 @@ namespace CP2077SaveEditor.Views
         {
             if (_isSaving)
             {
-                if (MessageBox.Show("Saving in progress. Closing now will lead to corrupted saves.\r\nAre you sure you want to exit?", "Warning", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                if (MessageBox.Show(Localizer.T("Save.SaveInProgressExit"), Localizer.T("Common.Warning"), MessageBoxButtons.YesNo) != DialogResult.Yes)
                 {
                     e.Cancel = true;
                 }
