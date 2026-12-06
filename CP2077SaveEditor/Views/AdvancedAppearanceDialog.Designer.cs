@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class AdvancedAppearanceDialog
@@ -55,7 +57,7 @@ namespace CP2077SaveEditor
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(68, 13);
             this.label1.TabIndex = 1;
-            this.label1.Text = "Data String:";
+            this.label1.Text = Localizer.T("AdvancedAppearance.DataString");
             // 
             // label2
             // 
@@ -64,7 +66,7 @@ namespace CP2077SaveEditor
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(113, 13);
             this.label2.TabIndex = 2;
-            this.label2.Text = "Identification String:";
+            this.label2.Text = Localizer.T("AdvancedAppearance.IdentificationString");
             // 
             // label3
             // 
@@ -73,7 +75,7 @@ namespace CP2077SaveEditor
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(33, 13);
             this.label3.TabIndex = 3;
-            this.label3.Text = "Path:";
+            this.label3.Text = Localizer.T("AdvancedAppearance.Path");
             // 
             // firstBox
             // 
@@ -109,7 +111,7 @@ namespace CP2077SaveEditor
             this.applyButton.Name = "applyButton";
             this.applyButton.Size = new System.Drawing.Size(120, 29);
             this.applyButton.TabIndex = 7;
-            this.applyButton.Text = "Apply";
+            this.applyButton.Text = Localizer.T("Common.Apply");
             this.applyButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.applyButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.applyButton.Click += new System.EventHandler(this.applyButton_Click);
@@ -132,7 +134,7 @@ namespace CP2077SaveEditor
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "AdvancedAppearanceDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Advanced Appearance";
+            this.Text = Localizer.T("AdvancedAppearance.Title");
             this.Load += new System.EventHandler(this.AdvancedAppearanceDialog_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

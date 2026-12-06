@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using CP2077SaveEditor.Localization;
 using System.Windows.Forms;
 using WolvenKit.RED4.Types;
 using static WolvenKit.RED4.Types.Enums;
@@ -76,7 +77,7 @@ namespace CP2077SaveEditor
             {
                 if (results.Any(x => x == false))
                 {
-                    MessageBox.Show("Invalid enum. Must choose an option from the drop down list.");
+                    MessageBox.Show(Localizer.T("StatDetails.InvalidEnum"));
                     return false;
                 }
 
@@ -84,7 +85,7 @@ namespace CP2077SaveEditor
                 {
                     if (!float.TryParse(value, out _))
                     {
-                        MessageBox.Show("Value must be a valid float.");
+                        MessageBox.Show(Localizer.T("StatDetails.InvalidFloat"));
                         return false;
                     }
                 }

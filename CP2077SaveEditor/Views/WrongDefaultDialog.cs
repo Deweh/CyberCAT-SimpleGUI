@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 
 namespace CP2077SaveEditor
 {
@@ -8,11 +9,11 @@ namespace CP2077SaveEditor
         public WrongDefaultDialog(string className, string prop, object value)
         {
             InitializeComponent();
-            errorBox.Text = "Please report this issue at https://github.com/Deweh/CyberCAT-SimpleGUI/issues" + Environment.NewLine +
+            errorBox.Text = Localizer.T("WrongDefault.ReportIssue") + Environment.NewLine +
                             "WrongDefaultValue" + Environment.NewLine + 
-                            "Class Name: " + className + Environment.NewLine + 
-                            "Property: " + prop + Environment.NewLine +
-                            "Value: " + value;
+                            Localizer.T("WrongDefault.ClassName") + className + Environment.NewLine + 
+                            Localizer.T("WrongDefault.Property") + prop + Environment.NewLine +
+                            Localizer.T("WrongDefault.Value") + value;
         }
 
         private void continueButton_Click(object sender, EventArgs e)

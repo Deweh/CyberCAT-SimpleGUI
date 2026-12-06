@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Archive.Buffer;
 using WolvenKit.RED4.Types;
@@ -109,7 +110,7 @@ namespace CP2077SaveEditor.Views.Controls
 
                     if (data == null)
                     {
-                        MessageBox.Show("Unsupported stat type found");
+                        MessageBox.Show(Localizer.T("Stats.UnsupportedStatType"));
                         return false;
                     }
 
@@ -167,7 +168,7 @@ namespace CP2077SaveEditor.Views.Controls
 
                     if (data == null)
                     {
-                        MessageBox.Show("Unsupported stat type found");
+                        MessageBox.Show(Localizer.T("Stats.UnsupportedStatType"));
                         return false;
                     }
 

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using static WolvenKit.RED4.Types.Enums;
 
@@ -45,9 +46,9 @@ namespace CP2077SaveEditor.Views.Controls
             _attribute.Items.AddRange(s_attributes.Select(x => (object)x.Label).ToArray());
             _attribute.SelectedIndexChanged += (_, _) => FillList();
 
-            _usePoints = new CheckBox { Text = "Use perk points", Checked = true, AutoSize = true, Location = new Point(215, 7) };
+            _usePoints = new CheckBox { Text = Localizer.T("Perks.UsePoints"), Checked = true, AutoSize = true, Location = new Point(215, 7) };
             var toolTip = new ToolTip();
-            toolTip.SetToolTip(_usePoints, "Takes (or gives back) perk points like buying the perk in-game would. Uncheck to unlock perks for free.");
+            toolTip.SetToolTip(_usePoints, Localizer.T("Perks.UsePointsTooltip"));
 
             _points = new Label { AutoSize = true, Location = new Point(340, 8) };
 
@@ -62,25 +63,25 @@ namespace CP2077SaveEditor.Views.Controls
                 GridLines = true,
                 HideSelection = false
             };
-            _list.Columns.Add("Perk", 380);
-            _list.Columns.Add("Tier", 140);
-            _list.Columns.Add("Level", 80);
+            _list.Columns.Add(Localizer.T("Perks.ColumnPerk"), 380);
+            _list.Columns.Add(Localizer.T("Perks.ColumnTier"), 140);
+            _list.Columns.Add(Localizer.T("Perks.ColumnLevel"), 80);
             _list.DoubleClick += (_, _) => ToggleSelected();
             _list.SelectedIndexChanged += (_, _) => UpdateLevelInput();
 
-            var levelLabel = new Label { Text = "Level:", AutoSize = true, Location = new Point(3, 9) };
+            var levelLabel = new Label { Text = Localizer.T("Perks.LevelLabel"), AutoSize = true, Location = new Point(3, 9) };
             _level = new NumericUpDown { Width = 60, Location = new Point(48, 6), Maximum = 3 };
 
-            var setButton = new Button { Text = "Set level", AutoSize = true, Location = new Point(115, 4) };
+            var setButton = new Button { Text = Localizer.T("Perks.SetLevel"), AutoSize = true, Location = new Point(115, 4) };
             setButton.Click += (_, _) => SetLevel(_list.SelectedItems.Cast<ListViewItem>(), _ => (int)_level.Value);
 
-            var maxAllButton = new Button { Text = "Max all", AutoSize = true, Location = new Point(220, 4) };
+            var maxAllButton = new Button { Text = Localizer.T("Perks.MaxAll"), AutoSize = true, Location = new Point(220, 4) };
             maxAllButton.Click += (_, _) => SetLevel(_list.Items.Cast<ListViewItem>(), perk => perk.MaxLevel);
 
-            var removeAllButton = new Button { Text = "Remove all", AutoSize = true, Location = new Point(305, 4) };
+            var removeAllButton = new Button { Text = Localizer.T("Perks.RemoveAll"), AutoSize = true, Location = new Point(305, 4) };
             removeAllButton.Click += (_, _) =>
             {
-                if (MessageBox.Show($"Remove every perk of {_attribute.Text}?", "Perks", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show(Localizer.T("Perks.RemoveEveryPerkQuestion", _attribute.Text), Localizer.T("Menu.Perks"), MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     SetLevel(_list.Items.Cast<ListViewItem>(), _ => 0);
                 }
@@ -88,7 +89,7 @@ namespace CP2077SaveEditor.Views.Controls
 
             var hint = new Label
             {
-                Text = "Double click toggles a perk. Requirements between perks are not checked.",
+                Text = Localizer.T("Perks.Hint"),
                 AutoSize = true,
                 ForeColor = SystemColors.GrayText,
                 Location = new Point(400, 9)
@@ -159,8 +160,9 @@ namespace CP2077SaveEditor.Views.Controls
 
         private void UpdatePoints()
         {
-            _points.Text = $"Unspent perk points: {_perks.GetUnspentPoints(gamedataDevelopmentPointType.Primary)}   " +
-                           $"Relic points: {_perks.GetUnspentPoints(gamedataDevelopmentPointType.Espionage)}";
+            _points.Text = Localizer.T("Perks.UnspentPoints",
+                _perks.GetUnspentPoints(gamedataDevelopmentPointType.Primary),
+                _perks.GetUnspentPoints(gamedataDevelopmentPointType.Espionage));
         }
 
         private void UpdateLevelInput()

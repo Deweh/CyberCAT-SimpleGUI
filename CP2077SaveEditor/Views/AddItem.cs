@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Save.Classes;
 using WolvenKit.RED4.Types;
@@ -84,7 +85,7 @@ namespace CP2077SaveEditor.Views
             lb_Items.Items.AddRange(filtered.Cast<object>().ToArray());
             lb_Items.EndUpdate();
 
-            lbl_Count.Text = $"{filtered.Length} item(s)";
+            lbl_Count.Text = Localizer.T("AddItem.Count", filtered.Length);
 
             if (filtered.Length == 1)
             {

@@ -1,4 +1,5 @@
-﻿using CP2077SaveEditor.Properties;
+﻿using CP2077SaveEditor.Localization;
+using CP2077SaveEditor.Properties;
 
 namespace CP2077SaveEditor.Views
 {
@@ -52,7 +53,7 @@ namespace CP2077SaveEditor.Views
             filePathLabel.Name = "filePathLabel";
             filePathLabel.Size = new System.Drawing.Size(143, 15);
             filePathLabel.TabIndex = 5;
-            filePathLabel.Text = "No save file selected.";
+            filePathLabel.Text = Localizer.T("Main.NoSaveFileSelected");
             filePathLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // openSaveButton
@@ -67,7 +68,7 @@ namespace CP2077SaveEditor.Views
             openSaveButton.Name = "openSaveButton";
             openSaveButton.Size = new System.Drawing.Size(143, 55);
             openSaveButton.TabIndex = 3;
-            openSaveButton.Text = "Load Save";
+            openSaveButton.Text = Localizer.T("Main.LoadSave");
             openSaveButton.TextColor = System.Drawing.SystemColors.ControlText;
             openSaveButton.TextFont = new System.Drawing.Font("Segoe UI", 14.25F);
             openSaveButton.Click += openSaveButton_Click;
@@ -85,7 +86,7 @@ namespace CP2077SaveEditor.Views
             saveChangesButton.Name = "saveChangesButton";
             saveChangesButton.Size = new System.Drawing.Size(143, 44);
             saveChangesButton.TabIndex = 7;
-            saveChangesButton.Text = "Save As...";
+            saveChangesButton.Text = Localizer.T("Main.SaveAs");
             saveChangesButton.TextColor = System.Drawing.SystemColors.ControlText;
             saveChangesButton.TextFont = new System.Drawing.Font("Segoe UI", 12F);
             saveChangesButton.Click += saveChangesButton_Click;
@@ -103,7 +104,7 @@ namespace CP2077SaveEditor.Views
             quickSaveButton.Name = "quickSaveButton";
             quickSaveButton.Size = new System.Drawing.Size(143, 44);
             quickSaveButton.TabIndex = 6;
-            quickSaveButton.Text = "Save";
+            quickSaveButton.Text = Localizer.T("Main.Save");
             quickSaveButton.TextColor = System.Drawing.SystemColors.ControlText;
             quickSaveButton.TextFont = new System.Drawing.Font("Segoe UI", 12F);
             quickSaveButton.Click += quickSaveButton_Click;
@@ -139,7 +140,7 @@ namespace CP2077SaveEditor.Views
             // 
             tssl_Status.Name = "tssl_Status";
             tssl_Status.Size = new System.Drawing.Size(26, 17);
-            tssl_Status.Text = "Idle";
+            tssl_Status.Text = Localizer.T("App.Status.Idle");
             // 
             // tspb_Busy
             // 
@@ -176,7 +177,7 @@ namespace CP2077SaveEditor.Views
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             KeyPreview = true;
             Name = "MainForm";
-            Text = "Cyberpunk 2077 Save Editor (CyberCAT-SimpleGUI)";
+            Text = Localizer.T("App.Title");
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
             KeyDown += MainForm_KeyDown;

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Save.Classes;
 using WolvenKit.RED4.Types;
@@ -33,23 +34,26 @@ namespace CP2077SaveEditor.Views.Controls
             public override string ToString() => Label;
         }
 
+        // Display text of an empty slot, also compared when the list is refreshed
+        private static string EmptySlotText => Localizer.T("Cyberware.Empty");
+
         public CyberwareControl(MainForm parentForm)
         {
             _parentForm = parentForm;
             _parentForm.PropertyChanged += OnParentFormPropertyChanged;
 
-            var capacityLabel = new Label { Text = "Extra cyberware capacity:", AutoSize = true, Location = new Point(3, 9) };
+            var capacityLabel = new Label { Text = Localizer.T("Cyberware.ExtraCapacityLabel"), AutoSize = true, Location = new Point(3, 9) };
             _extraCapacity = new NumericUpDown { Minimum = -1000, Maximum = 100000, Width = 80, Location = new Point(150, 6) };
-            var applyCapacity = new Button { Text = "Apply", AutoSize = true, Location = new Point(236, 4) };
+            var applyCapacity = new Button { Text = Localizer.T("Common.Apply"), AutoSize = true, Location = new Point(236, 4) };
             applyCapacity.Click += (_, _) =>
             {
                 _cyberware?.SetExtraCapacity((int)_extraCapacity.Value);
                 ChangeTracker.MarkChanged();
-                MessageBox.Show($"Extra capacity set to {_extraCapacity.Value}.", "Cyberware");
+                MessageBox.Show(Localizer.T("Cyberware.ExtraCapacitySet", _extraCapacity.Value), Localizer.T("Menu.Cyberware"));
             };
             var capacityHint = new Label
             {
-                Text = "Added on top of the capacity the game computes (level, Tech skill, perks, capacity shards).",
+                Text = Localizer.T("Cyberware.ExtraCapacityHint"),
                 AutoSize = true,
                 ForeColor = SystemColors.GrayText,
                 Location = new Point(320, 9)
@@ -67,18 +71,18 @@ namespace CP2077SaveEditor.Views.Controls
                 MultiSelect = false,
                 HideSelection = false
             };
-            _slots.Columns.Add("Area", 180);
-            _slots.Columns.Add("Slot", 50);
-            _slots.Columns.Add("Equipped", 520);
+            _slots.Columns.Add(Localizer.T("Cyberware.ColumnArea"), 180);
+            _slots.Columns.Add(Localizer.T("Cyberware.ColumnSlot"), 50);
+            _slots.Columns.Add(Localizer.T("Cyberware.ColumnEquipped"), 520);
             _slots.SelectedIndexChanged += (_, _) => FillItems();
 
             _items = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 420, Location = new Point(3, 6), DropDownHeight = 400 };
-            _ownedOnly = new CheckBox { Text = "Owned only", AutoSize = true, Location = new Point(430, 8) };
+            _ownedOnly = new CheckBox { Text = Localizer.T("Cyberware.OwnedOnly"), AutoSize = true, Location = new Point(430, 8) };
             _ownedOnly.CheckedChanged += (_, _) => FillItems();
 
-            _equipButton = new Button { Text = "Equip", AutoSize = true, Location = new Point(530, 4) };
+            _equipButton = new Button { Text = Localizer.T("Cyberware.Equip"), AutoSize = true, Location = new Point(530, 4) };
             _equipButton.Click += (_, _) => EquipSelected();
-            _unequipButton = new Button { Text = "Unequip", AutoSize = true, Location = new Point(610, 4) };
+            _unequipButton = new Button { Text = Localizer.T("Cyberware.Unequip"), AutoSize = true, Location = new Point(610, 4) };
             _unequipButton.Click += (_, _) => UnequipSelected();
 
             var bottom = new Panel { Dock = DockStyle.Bottom, Height = 34 };
@@ -118,11 +122,11 @@ namespace CP2077SaveEditor.Views.Controls
                 for (var i = 0; i < area.EquipSlots.Count; i++)
                 {
                     var slot = area.EquipSlots[i];
-                    var equipped = (ulong)(slot.ItemID?.Id ?? 0) == 0 ? "(empty)" : GetName(slot.ItemID.Id);
+                    var equipped = (ulong)(slot.ItemID?.Id ?? 0) == 0 ? EmptySlotText : GetName(slot.ItemID.Id);
                     _slots.Items.Add(new ListViewItem(new[] { area.AreaType.ToString().Replace("CW", ""), (i + 1).ToString(), equipped })
                     {
                         Tag = (area, slot),
-                        ForeColor = equipped == "(empty)" ? SystemColors.GrayText : SystemColors.ControlText
+                        ForeColor = equipped == EmptySlotText ? SystemColors.GrayText : SystemColors.ControlText
                     });
                 }
             }
@@ -151,7 +155,7 @@ namespace CP2077SaveEditor.Views.Controls
             // Owned items of this area first, then everything else the game has for it
             var owned = _parentForm.ActiveSaveFile.GetInventory(1).Items
                 .Where(x => CyberwareHelper.GetArea(x.ItemInfo.ItemId.Id) == areaName)
-                .Select(x => new Choice($"{GetName(x.ItemInfo.ItemId.Id)}  (owned)", x, (ulong)x.ItemInfo.ItemId.Id))
+                .Select(x => new Choice($"{GetName(x.ItemInfo.ItemId.Id)}{Localizer.T("Cyberware.OwnedSuffix")}", x, (ulong)x.ItemInfo.ItemId.Id))
                 .OrderBy(x => x.Label, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
 

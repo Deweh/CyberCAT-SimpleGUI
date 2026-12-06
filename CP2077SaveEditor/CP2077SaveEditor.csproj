@@ -16,6 +16,11 @@
     <Resource Include="Resources\*" />
   </ItemGroup>
 
+  <!-- UI translations, embedded so a language file can never go missing from a release -->
+  <ItemGroup>
+    <EmbeddedResource Include="Localization\Lang\*.json" />
+  </ItemGroup>
+
   <!-- The release includes WolvenKit and kraken (GPL-3.0), so it carries the license texts and notices, see THIRD-PARTY-NOTICES.md -->
   <ItemGroup>
     <None Include="..\LICENSE;..\THIRD-PARTY-NOTICES.md;..\README.md;..\CHANGELOG.md" CopyToPublishDirectory="PreserveNewest" Visible="false" />

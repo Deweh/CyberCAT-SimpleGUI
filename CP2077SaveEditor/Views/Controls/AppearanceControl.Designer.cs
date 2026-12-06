@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class AppearanceControl
     {
@@ -48,7 +50,7 @@
             this.advancedAppearanceButton.Name = "advancedAppearanceButton";
             this.advancedAppearanceButton.Size = new System.Drawing.Size(98, 18);
             this.advancedAppearanceButton.TabIndex = 13;
-            this.advancedAppearanceButton.Text = "Advanced...";
+            this.advancedAppearanceButton.Text = Localizer.T("Appearance.Advanced");
             this.advancedAppearanceButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.advancedAppearanceButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.advancedAppearanceButton.Click += new System.EventHandler(this.advancedAppearanceButton_Click);
@@ -64,7 +66,7 @@
             this.saveAppearButton.Name = "saveAppearButton";
             this.saveAppearButton.Size = new System.Drawing.Size(98, 18);
             this.saveAppearButton.TabIndex = 11;
-            this.saveAppearButton.Text = "Save Preset";
+            this.saveAppearButton.Text = Localizer.T("Appearance.SavePreset");
             this.saveAppearButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.saveAppearButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.saveAppearButton.Click += new System.EventHandler(this.saveAppearButton_Click);
@@ -80,7 +82,7 @@
             this.loadAppearButton.Name = "loadAppearButton";
             this.loadAppearButton.Size = new System.Drawing.Size(98, 18);
             this.loadAppearButton.TabIndex = 14;
-            this.loadAppearButton.Text = "Load Preset";
+            this.loadAppearButton.Text = Localizer.T("Appearance.LoadPreset");
             this.loadAppearButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.loadAppearButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.loadAppearButton.Click += new System.EventHandler(this.loadAppearButton_Click);

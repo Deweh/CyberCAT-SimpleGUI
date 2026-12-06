@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using CP2077SaveEditor.Views;
 
@@ -22,6 +23,8 @@ namespace CP2077SaveEditor
             Application.ThreadException += (_, e) => ReportUnhandled(e.Exception);
             AppDomain.CurrentDomain.UnhandledException += (_, e) => ReportUnhandled(e.ExceptionObject as Exception);
 
+            // Before any form is created, so all labels use the selected language from the start
+            Localizer.Initialize(AppConfig.Language);
             Theme.Initialize(AppConfig.Theme);
 
             Application.Run(new MainForm());
@@ -31,9 +34,9 @@ namespace CP2077SaveEditor
         {
             var logFile = Logger.Error("Unhandled exception", exception);
             MessageBox.Show(
-                $"An unexpected error occurred: {exception?.Message}{Environment.NewLine}{Environment.NewLine}" +
-                $"Details were written to:{Environment.NewLine}{logFile}",
-                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                $"{Localizer.T("App.UnexpectedError", exception?.Message)}{Environment.NewLine}{Environment.NewLine}" +
+                $"{Localizer.T("App.DetailsWrittenTo")}{Environment.NewLine}{logFile}",
+                Localizer.T("Common.Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

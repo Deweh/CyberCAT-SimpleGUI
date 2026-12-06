@@ -6,6 +6,7 @@ using System.IO;
 using System.Text.Json;
 using System.Windows.Forms;
 using CP2077SaveEditor.Extensions;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Save;
 
@@ -14,6 +15,9 @@ namespace CP2077SaveEditor.Views.Controls
     public partial class QuestFactsControl : UserControl, IGameControl
     {
         private readonly MainForm _parentForm;
+
+        // Placeholder of the search box, also compared when focus enters or leaves
+        private static string SearchPlaceholder => Localizer.T("QuestFacts.SearchPlaceholder");
 
         public QuestFactsControl(MainForm parentForm)
         {
@@ -62,14 +66,14 @@ namespace CP2077SaveEditor.Views.Controls
             {
                 ((FactsTable)_parentForm.ActiveSaveFile.GetFactsContainer().Children[0].Value).FactEntries.Remove((FactsTable.FactEntry)factsListView.SelectedVirtualItems()[0].Tag);
                 ChangeTracker.MarkChanged();
-                _parentForm.SetStatus("'" + factsListView.SelectedVirtualItems()[0].SubItems[1].Text + "' deleted.");
+                _parentForm.SetStatus(Localizer.T("QuestFacts.FactDeleted", factsListView.SelectedVirtualItems()[0].SubItems[1].Text));
                 factsListView.RemoveVirtualItem(factsListView.SelectedVirtualItems()[0]);
             }
         }
 
         private void SearchBoxGotFocus(object sender, EventArgs e)
         {
-            if (((TextBox)sender).Text == "Search" && ((TextBox)sender).ForeColor == Color.Silver)
+            if (((TextBox)sender).Text == SearchPlaceholder && ((TextBox)sender).ForeColor == Color.Silver)
             {
                 ((TextBox)sender).Text = "";
                 ((TextBox)sender).ForeColor = SystemColors.WindowText;
@@ -81,7 +85,7 @@ namespace CP2077SaveEditor.Views.Controls
             if (((TextBox)sender).Text == "")
             {
                 ((TextBox)sender).ForeColor = Color.Silver;
-                ((TextBox)sender).Text = "Search";
+                ((TextBox)sender).Text = SearchPlaceholder;
             }
         }
 
@@ -130,10 +134,10 @@ namespace CP2077SaveEditor.Views.Controls
 
         private void factsSaveButton_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Note: This option is not meant to overwrite your save file. If you are only trying to save changes to your quest facts, you should press 'Save Changes' instead.");
+            MessageBox.Show(Localizer.T("QuestFacts.SaveNote"));
 
             var saveWindow = new SaveFileDialog();
-            saveWindow.Filter = "Text File|*.txt";
+            saveWindow.Filter = Localizer.T("QuestFacts.TextFileFilter");
             if (saveWindow.ShowDialog() == DialogResult.OK)
             {
                 var facts = _parentForm.ActiveSaveFile.GetKnownFacts();
@@ -153,7 +157,7 @@ namespace CP2077SaveEditor.Views.Controls
             _parentForm.ActiveSaveFile.SetFactByName("sq032_johnny_friend", 1);
             ChangeTracker.MarkChanged();
             RefreshFacts();
-            MessageBox.Show("Secret ending enabled.");
+            MessageBox.Show(Localizer.T("QuestFacts.SecretEndingEnabled"));
         }
 
         private void makeAllRomanceableButton_Click(object sender, EventArgs e)
@@ -164,9 +168,8 @@ namespace CP2077SaveEditor.Views.Controls
             _parentForm.ActiveSaveFile.SetFactByName("kerry_romanceable", 1);
             ChangeTracker.MarkChanged();
             RefreshFacts();
-            MessageBox.Show("Romance flags set for Judy, River, Panam and Kerry." + Environment.NewLine + Environment.NewLine +
-                            "The game still checks V's body and voice in some romance scenes, so a romance outside the vanilla " +
-                            "rules (for example Panam with a female V) also needs a romance mod.");
+            MessageBox.Show(Localizer.T("QuestFacts.RomanceFlagsSet") + Environment.NewLine + Environment.NewLine +
+                            Localizer.T("QuestFacts.RomanceFlagsDetails"));
         }
     }
 }

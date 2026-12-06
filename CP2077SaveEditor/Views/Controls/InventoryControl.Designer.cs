@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class InventoryControl
     {
@@ -62,7 +64,7 @@
             groupBox2.Size = new System.Drawing.Size(311, 95);
             groupBox2.TabIndex = 10;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Inventories";
+            groupBox2.Text = Localizer.T("Inventory.Inventories");
             // 
             // containersListBox
             // 
@@ -97,7 +99,7 @@
             inventorySearchBox.Name = "inventorySearchBox";
             inventorySearchBox.Size = new System.Drawing.Size(833, 16);
             inventorySearchBox.TabIndex = 2;
-            inventorySearchBox.Text = "Search  (filters: name: type: id: slot: quantity: desc:)";
+            inventorySearchBox.Text = Localizer.T("Inventory.SearchPlaceholder");
             inventorySearchBox.TextChanged += inventorySearchBox_TextChanged;
             inventorySearchBox.GotFocus += SearchBoxGotFocus;
             inventorySearchBox.LostFocus += SearchBoxLostFocus;
@@ -124,37 +126,37 @@
             // inventoryNameHeader
             // 
             inventoryNameHeader.Name = "inventoryNameHeader";
-            inventoryNameHeader.Text = "Item Name";
+            inventoryNameHeader.Text = Localizer.T("Inventory.ColumnName");
             inventoryNameHeader.Width = 171;
             // 
             // inventoryTypeHeader
             // 
             inventoryTypeHeader.Name = "inventoryTypeHeader";
-            inventoryTypeHeader.Text = "Type";
+            inventoryTypeHeader.Text = Localizer.T("Inventory.ColumnType");
             inventoryTypeHeader.Width = 119;
             // 
             // inventoryIdHeader
             // 
             inventoryIdHeader.Name = "inventoryIdHeader";
-            inventoryIdHeader.Text = "ID";
+            inventoryIdHeader.Text = Localizer.T("Inventory.ColumnId");
             inventoryIdHeader.Width = 127;
             // 
             // inventorySlotHeader
             // 
             inventorySlotHeader.Name = "inventorySlotHeader";
-            inventorySlotHeader.Text = "Slot";
+            inventorySlotHeader.Text = Localizer.T("Inventory.ColumnSlot");
             inventorySlotHeader.Width = 94;
             // 
             // inventoryQuantityHeader
             // 
             inventoryQuantityHeader.Name = "inventoryQuantityHeader";
-            inventoryQuantityHeader.Text = "Quantity";
+            inventoryQuantityHeader.Text = Localizer.T("Inventory.ColumnQuantity");
             inventoryQuantityHeader.Width = 64;
             // 
             // inventoryDescriptionHeader
             // 
             inventoryDescriptionHeader.Name = "inventoryDescriptionHeader";
-            inventoryDescriptionHeader.Text = "Description";
+            inventoryDescriptionHeader.Text = Localizer.T("Inventory.ColumnDescription");
             inventoryDescriptionHeader.Width = 240;
             // 
             // groupBox1
@@ -171,7 +173,7 @@
             groupBox1.Size = new System.Drawing.Size(528, 95);
             groupBox1.TabIndex = 8;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Quick Actions";
+            groupBox1.Text = Localizer.T("Inventory.QuickActions");
             // 
             // btn_AddItem
             // 
@@ -184,7 +186,7 @@
             btn_AddItem.Name = "btn_AddItem";
             btn_AddItem.Size = new System.Drawing.Size(107, 23);
             btn_AddItem.TabIndex = 4;
-            btn_AddItem.Text = "Add item";
+            btn_AddItem.Text = Localizer.T("Inventory.AddItem");
             btn_AddItem.TextColor = System.Drawing.SystemColors.ControlText;
             btn_AddItem.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_AddItem.Click += btn_AddItem_Click;
@@ -200,7 +202,7 @@
             btn_CraftingComponents.Name = "btn_CraftingComponents";
             btn_CraftingComponents.Size = new System.Drawing.Size(157, 23);
             btn_CraftingComponents.TabIndex = 9;
-            btn_CraftingComponents.Text = "Crafting components...";
+            btn_CraftingComponents.Text = Localizer.T("Inventory.CraftingComponents");
             btn_CraftingComponents.TextColor = System.Drawing.SystemColors.ControlText;
             btn_CraftingComponents.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_CraftingComponents.Click += btn_CraftingComponents_Click;
@@ -215,7 +217,7 @@
             btn_MoveToStash.Name = "btn_MoveToStash";
             btn_MoveToStash.Size = new System.Drawing.Size(120, 23);
             btn_MoveToStash.TabIndex = 5;
-            btn_MoveToStash.Text = "Move to Stash";
+            btn_MoveToStash.Text = Localizer.T("Inventory.MoveToStash");
             btn_MoveToStash.TextColor = System.Drawing.SystemColors.ControlText;
             btn_MoveToStash.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             btn_MoveToStash.Click += btn_MoveToStash_Click;
@@ -231,7 +233,7 @@
             clearQuestFlagsButton.Name = "clearQuestFlagsButton";
             clearQuestFlagsButton.Size = new System.Drawing.Size(107, 23);
             clearQuestFlagsButton.TabIndex = 2;
-            clearQuestFlagsButton.Text = "Clear All Item Flags";
+            clearQuestFlagsButton.Text = Localizer.T("Inventory.ClearAllItemFlags");
             clearQuestFlagsButton.TextColor = System.Drawing.SystemColors.ControlText;
             clearQuestFlagsButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             clearQuestFlagsButton.Click += clearQuestFlagsButton_Click;
@@ -243,7 +245,7 @@
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(47, 15);
             label2.TabIndex = 0;
-            label2.Text = "Money:";
+            label2.Text = Localizer.T("Inventory.Money");
             // 
             // moneyUpDown
             // 

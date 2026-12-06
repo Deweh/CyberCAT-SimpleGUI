@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 
 namespace CP2077SaveEditor.Views.Controls
@@ -36,13 +37,13 @@ namespace CP2077SaveEditor.Views.Controls
         {
             _parentForm = parentForm;
 
-            _search = new TextBox { PlaceholderText = "Search saves", Width = 250, Location = new Point(3, 5) };
+            _search = new TextBox { PlaceholderText = Localizer.T("SaveBrowser.SearchPlaceholder"), Width = 250, Location = new Point(3, 5) };
             _search.TextChanged += (_, _) => FillList();
 
-            _showAutoSaves = new CheckBox { Text = "Show autosaves", AutoSize = true, Checked = true, Location = new Point(262, 7) };
+            _showAutoSaves = new CheckBox { Text = Localizer.T("SaveBrowser.ShowAutosaves"), AutoSize = true, Checked = true, Location = new Point(262, 7) };
             _showAutoSaves.CheckedChanged += (_, _) => FillList();
 
-            var refreshButton = new Button { Text = "Refresh", AutoSize = true, Location = new Point(390, 3) };
+            var refreshButton = new Button { Text = Localizer.T("SaveBrowser.Refresh"), AutoSize = true, Location = new Point(390, 3) };
             refreshButton.Click += (_, _) => RefreshSaves();
 
             var top = new Panel { Dock = DockStyle.Top, Height = 32 };
@@ -60,9 +61,9 @@ namespace CP2077SaveEditor.Views.Controls
                 BorderStyle = BorderStyle.None
             };
             // Tile view shows the item text plus one line per extra column
-            _list.Columns.Add("Name");
-            _list.Columns.Add("Details");
-            _list.Columns.Add("Version");
+            _list.Columns.Add(Localizer.T("SaveBrowser.ColumnName"));
+            _list.Columns.Add(Localizer.T("SaveBrowser.ColumnDetails"));
+            _list.Columns.Add(Localizer.T("SaveBrowser.ColumnVersion"));
             _list.ItemActivate += (_, _) => OpenSelected();
 
             _emptyLabel = new Label
@@ -131,9 +132,14 @@ namespace CP2077SaveEditor.Views.Controls
                 bool GetBool(string name) => metadata.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
 
                 var playTime = TimeSpan.FromSeconds(GetNumber("playthroughTime"));
-                var details = $"Level {GetNumber("level"):0} · {GetString("lifePath")} · {GetString("bodyGender")} · {(int)playTime.TotalHours}h{playTime.Minutes:00}m played";
-                var version = $"Patch {GetString("buildPatch")} · {File.GetLastWriteTime(savPath).ToString("g", CultureInfo.CurrentCulture)}" +
-                              (GetBool("isModded") ? " · modded" : "");
+                var details = Localizer.T("SaveBrowser.Details",
+                    GetNumber("level").ToString("0", CultureInfo.CurrentCulture),
+                    GetString("lifePath"),
+                    GetString("bodyGender"),
+                    (int)playTime.TotalHours,
+                    playTime.Minutes.ToString("00", CultureInfo.CurrentCulture));
+                var version = Localizer.T("SaveBrowser.Patch", GetString("buildPatch"), File.GetLastWriteTime(savPath).ToString("g", CultureInfo.CurrentCulture)) +
+                              (GetBool("isModded") ? Localizer.T("SaveBrowser.Modded") : "");
 
                 return new SaveEntry(folder, savPath, File.GetLastWriteTime(savPath), Path.GetFileName(folder), details, version,
                     Path.GetFileName(folder).StartsWith("AutoSave", StringComparison.OrdinalIgnoreCase));
@@ -167,8 +173,8 @@ namespace CP2077SaveEditor.Views.Controls
             _list.EndUpdate();
 
             _emptyLabel.Text = _saves.Count == 0
-                ? $"No saves found in{Environment.NewLine}{MainForm.SavesRootDirectory}{Environment.NewLine}{Environment.NewLine}Use \"Load Save\" to open one from somewhere else."
-                : "No saves match the search.";
+                ? Localizer.T("SaveBrowser.NoSavesFound", Environment.NewLine, MainForm.SavesRootDirectory)
+                : Localizer.T("SaveBrowser.NoMatch");
             _emptyLabel.Visible = visible.Count == 0;
             _list.Visible = visible.Count > 0;
         }

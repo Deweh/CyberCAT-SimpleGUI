@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class AddFact
@@ -45,7 +47,7 @@ namespace CP2077SaveEditor
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(31, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Fact:";
+            this.label1.Text = Localizer.T("AddFact.LabelFact");
             // 
             // label2
             // 
@@ -54,7 +56,7 @@ namespace CP2077SaveEditor
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(38, 13);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Value:";
+            this.label2.Text = Localizer.T("AddFact.LabelValue");
             // 
             // factEntryBox
             // 
@@ -98,7 +100,7 @@ namespace CP2077SaveEditor
             this.addFactButton.Name = "addFactButton";
             this.addFactButton.Size = new System.Drawing.Size(85, 26);
             this.addFactButton.TabIndex = 5;
-            this.addFactButton.Text = "Add";
+            this.addFactButton.Text = Localizer.T("Common.Add");
             this.addFactButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.addFactButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.addFactButton.Click += new System.EventHandler(this.addFactButton_Click);
@@ -119,7 +121,7 @@ namespace CP2077SaveEditor
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "AddFact";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Add Fact";
+            this.Text = Localizer.T("AddFact.Title");
             ((System.ComponentModel.ISupportInitialize)(this.factValueUpDown)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

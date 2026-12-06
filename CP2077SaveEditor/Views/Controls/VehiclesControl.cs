@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Windows.Forms;
 using CP2077SaveEditor.Extensions;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Types;
 
@@ -154,9 +155,12 @@ namespace CP2077SaveEditor.Views.Controls
                 return;
             }
 
-            var action = unlocked ? "Unlock" : "Lock";
-            var scope = txt_Search.Text.Trim() == "" ? "all" : "the";
-            if (MessageBox.Show($"{action} {scope} {vehicles.Count} listed vehicle(s)?", $"{action} vehicles", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            var filtered = txt_Search.Text.Trim() != "";
+            var question = unlocked
+                ? filtered ? Localizer.T("Vehicles.UnlockFilteredQuestion", vehicles.Count) : Localizer.T("Vehicles.UnlockAllQuestion", vehicles.Count)
+                : filtered ? Localizer.T("Vehicles.LockFilteredQuestion", vehicles.Count) : Localizer.T("Vehicles.LockAllQuestion", vehicles.Count);
+            var title = unlocked ? Localizer.T("Vehicles.UnlockTitle") : Localizer.T("Vehicles.LockTitle");
+            if (MessageBox.Show(question, title, MessageBoxButtons.YesNo) != DialogResult.Yes)
             {
                 return;
             }

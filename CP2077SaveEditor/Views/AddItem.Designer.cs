@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views
 {
     partial class AddItem
     {
@@ -43,7 +45,7 @@
             txt_Search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txt_Search.Location = new System.Drawing.Point(12, 12);
             txt_Search.Name = "txt_Search";
-            txt_Search.PlaceholderText = "Search (e.g. Preset_Overture)";
+            txt_Search.PlaceholderText = Localizer.T("AddItem.SearchPlaceholder");
             txt_Search.Size = new System.Drawing.Size(290, 22);
             txt_Search.TabIndex = 0;
             txt_Search.TextChanged += txt_Search_TextChanged;
@@ -89,7 +91,7 @@
             lbl_Quantity.Name = "lbl_Quantity";
             lbl_Quantity.Size = new System.Drawing.Size(54, 13);
             lbl_Quantity.TabIndex = 4;
-            lbl_Quantity.Text = "Quantity:";
+            lbl_Quantity.Text = Localizer.T("Common.Quantity");
             //
             // num_Quantity
             //
@@ -110,7 +112,7 @@
             btn_Add.Name = "btn_Add";
             btn_Add.Size = new System.Drawing.Size(75, 23);
             btn_Add.TabIndex = 6;
-            btn_Add.Text = "Add";
+            btn_Add.Text = Localizer.T("Common.Add");
             btn_Add.UseVisualStyleBackColor = true;
             btn_Add.Click += btn_Add_Click;
             //
@@ -133,7 +135,7 @@
             MinimumSize = new System.Drawing.Size(400, 250);
             Name = "AddItem";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Add Item";
+            Text = Localizer.T("AddItem.Title");
             ((System.ComponentModel.ISupportInitialize)num_Quantity).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Save.Classes;
 using WolvenKit.RED4.Types;
@@ -36,7 +37,7 @@ namespace CP2077SaveEditor.Views
             _saveFile = saveFile;
             _inventory = inventory;
 
-            Text = "Crafting Components";
+            Text = Localizer.T("CraftingComponents.Title");
             Font = new Font("Segoe UI", 8.25F);
             BackColor = Color.White;
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
@@ -73,7 +74,7 @@ namespace CP2077SaveEditor.Views
                 table.Controls.Add(field);
             }
 
-            var setAllButton = new Button { Text = "Set all to 99999", AutoSize = true };
+            var setAllButton = new Button { Text = Localizer.T("CraftingComponents.SetAll"), AutoSize = true };
             setAllButton.Click += (_, _) =>
             {
                 foreach (var field in _fields.Values)
@@ -82,7 +83,7 @@ namespace CP2077SaveEditor.Views
                 }
             };
 
-            var applyButton = new Button { Text = "Apply", AutoSize = true, DialogResult = DialogResult.OK };
+            var applyButton = new Button { Text = Localizer.T("Common.Apply"), AutoSize = true, DialogResult = DialogResult.OK };
             applyButton.Click += (_, _) => Apply();
 
             table.Controls.Add(setAllButton);

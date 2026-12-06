@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class VehiclesControl
     {
@@ -59,13 +61,13 @@
             // vehicleIDHeader
             // 
             this.vehicleIDHeader.Name = "vehicleIDHeader";
-            this.vehicleIDHeader.Text = "ID";
+            this.vehicleIDHeader.Text = Localizer.T("Vehicles.ColumnId");
             this.vehicleIDHeader.Width = 480;
             // 
             // vehicleNameHeader
             // 
             this.vehicleNameHeader.Name = "vehicleNameHeader";
-            this.vehicleNameHeader.Text = "Name";
+            this.vehicleNameHeader.Text = Localizer.T("Vehicles.ColumnName");
             this.vehicleNameHeader.Width = 340;
             // 
             // pnl_Top
@@ -84,7 +86,7 @@
             this.txt_Search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.txt_Search.Location = new System.Drawing.Point(3, 5);
             this.txt_Search.Name = "txt_Search";
-            this.txt_Search.PlaceholderText = "Search";
+            this.txt_Search.PlaceholderText = Localizer.T("Vehicles.SearchPlaceholder");
             this.txt_Search.Size = new System.Drawing.Size(631, 23);
             this.txt_Search.TabIndex = 0;
             this.txt_Search.TextChanged += new System.EventHandler(this.txt_Search_TextChanged);
@@ -96,7 +98,7 @@
             this.btn_UnlockAll.Name = "btn_UnlockAll";
             this.btn_UnlockAll.Size = new System.Drawing.Size(100, 25);
             this.btn_UnlockAll.TabIndex = 1;
-            this.btn_UnlockAll.Text = "Unlock all";
+            this.btn_UnlockAll.Text = Localizer.T("Vehicles.UnlockAll");
             this.btn_UnlockAll.UseVisualStyleBackColor = true;
             this.btn_UnlockAll.Click += new System.EventHandler(this.btn_UnlockAll_Click);
             // 
@@ -107,7 +109,7 @@
             this.btn_LockAll.Name = "btn_LockAll";
             this.btn_LockAll.Size = new System.Drawing.Size(100, 25);
             this.btn_LockAll.TabIndex = 2;
-            this.btn_LockAll.Text = "Lock all";
+            this.btn_LockAll.Text = Localizer.T("Vehicles.LockAll");
             this.btn_LockAll.UseVisualStyleBackColor = true;
             this.btn_LockAll.Click += new System.EventHandler(this.btn_LockAll_Click);
             // 

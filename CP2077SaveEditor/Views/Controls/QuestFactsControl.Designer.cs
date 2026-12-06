@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class QuestFactsControl
     {
@@ -49,7 +51,7 @@
             this.makeAllRomanceableButton.Name = "makeAllRomanceableButton";
             this.makeAllRomanceableButton.Size = new System.Drawing.Size(207, 18);
             this.makeAllRomanceableButton.TabIndex = 6;
-            this.makeAllRomanceableButton.Text = "Make All Characters Romanceable";
+            this.makeAllRomanceableButton.Text = Localizer.T("QuestFacts.MakeAllRomanceable");
             this.makeAllRomanceableButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.makeAllRomanceableButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.makeAllRomanceableButton.Click += new System.EventHandler(this.makeAllRomanceableButton_Click);
@@ -66,7 +68,7 @@
             this.factsSaveButton.Name = "factsSaveButton";
             this.factsSaveButton.Size = new System.Drawing.Size(105, 18);
             this.factsSaveButton.TabIndex = 7;
-            this.factsSaveButton.Text = "Export to Text";
+            this.factsSaveButton.Text = Localizer.T("QuestFacts.ExportToText");
             this.factsSaveButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.factsSaveButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.factsSaveButton.Click += new System.EventHandler(this.factsSaveButton_Click);
@@ -82,7 +84,7 @@
             this.enableSecretEndingButton.Name = "enableSecretEndingButton";
             this.enableSecretEndingButton.Size = new System.Drawing.Size(149, 18);
             this.enableSecretEndingButton.TabIndex = 5;
-            this.enableSecretEndingButton.Text = "Enable Secret Ending";
+            this.enableSecretEndingButton.Text = Localizer.T("QuestFacts.EnableSecretEnding");
             this.enableSecretEndingButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.enableSecretEndingButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.enableSecretEndingButton.Click += new System.EventHandler(this.enableSecretEndingButton_Click);
@@ -98,7 +100,7 @@
             this.addFactButton.Name = "addFactButton";
             this.addFactButton.Size = new System.Drawing.Size(92, 18);
             this.addFactButton.TabIndex = 3;
-            this.addFactButton.Text = "+ New Fact";
+            this.addFactButton.Text = Localizer.T("QuestFacts.NewFact");
             this.addFactButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.addFactButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.addFactButton.Click += new System.EventHandler(this.addFactButton_Click);
@@ -113,7 +115,7 @@
             this.factsSearchBox.Name = "factsSearchBox";
             this.factsSearchBox.Size = new System.Drawing.Size(845, 16);
             this.factsSearchBox.TabIndex = 2;
-            this.factsSearchBox.Text = "Search";
+            this.factsSearchBox.Text = Localizer.T("QuestFacts.SearchPlaceholder");
             this.factsSearchBox.TextChanged += new System.EventHandler(this.factsSearchBox_TextChanged);
             this.factsSearchBox.GotFocus += new System.EventHandler(this.SearchBoxGotFocus);
             this.factsSearchBox.LostFocus += new System.EventHandler(this.SearchBoxLostFocus);
@@ -145,13 +147,13 @@
             // factsValueHeader
             // 
             this.factsValueHeader.Name = "factsValueHeader";
-            this.factsValueHeader.Text = "Value";
+            this.factsValueHeader.Text = Localizer.T("QuestFacts.ColumnValue");
             this.factsValueHeader.Width = 59;
             // 
             // factsNameHeader
             // 
             this.factsNameHeader.Name = "factsNameHeader";
-            this.factsNameHeader.Text = "Name";
+            this.factsNameHeader.Text = Localizer.T("QuestFacts.ColumnName");
             this.factsNameHeader.Width = 764;
             // 
             // QuestFactsControl

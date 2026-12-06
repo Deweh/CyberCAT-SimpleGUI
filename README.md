@@ -23,6 +23,18 @@ A save editor for Cyberpunk 2077, including patch 2.5. A simplified offshoot of 
 
 Saves from game versions newer than the editor supports open read-only, so they can't be damaged.
 
+## Languages
+
+The editor UI ships in **English** and **简体中文 (Simplified Chinese)**. Set the language in
+`config.json`:
+
+```json
+{ "Language": "zh-Hans" }
+```
+
+`"auto"` (or no value) follows the Windows display language. Adding a language only needs a new JSON
+file: see [docs/LOCALIZATION.md](docs/LOCALIZATION.md).
+
 ## Game Version Support
 
 **Game Version**    | **Support** | **CyberCAT-SimpleGUI Version**

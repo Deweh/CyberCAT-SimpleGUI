@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Views;
 using WolvenKit.RED4.Save.Classes;
 using CP2077SaveEditor.Utils;
@@ -121,7 +122,7 @@ namespace CP2077SaveEditor
 
             if (resolvedStats != null)
             {
-                resolvedItemLabel.Text = "View Details";
+                resolvedItemLabel.Text = Localizer.T("ModNodeDetails.ViewDetails");
             }
             else
             {
@@ -145,7 +146,7 @@ namespace CP2077SaveEditor
             }
             catch (Exception)
             {
-                MessageBox.Show("Invalid value.");
+                MessageBox.Show(Localizer.T("ModNodeDetails.InvalidValue"));
                 return;
             }
 

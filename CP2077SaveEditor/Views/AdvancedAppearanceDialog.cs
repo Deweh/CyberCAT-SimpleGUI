@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using CP2077SaveEditor.Localization;
 using System.Windows.Forms;
 using WolvenKit.RED4.Save;
 using WolvenKit.RED4.Types;
@@ -85,7 +86,7 @@ namespace CP2077SaveEditor
         {
             if (optionsBox.SelectedItem is null)
             {
-                MessageBox.Show("Error: No appearance entry selected.");
+                MessageBox.Show(Localizer.T("AdvancedAppearance.NoEntrySelected"));
                 return;
             }
 

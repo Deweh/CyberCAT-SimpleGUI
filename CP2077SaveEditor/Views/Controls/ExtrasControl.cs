@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.ModSupport;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.Types;
@@ -20,9 +21,9 @@ namespace CP2077SaveEditor.Views.Controls
             _parentForm.PropertyChanged += OnParentFormPropertyChanged;
 
             var toolTip = new ToolTip();
-            SetToolTip(toolTip, btn_UnlockAll, "Unlocks every fast travel terminal on the map, so you can travel there without discovering it first. Points already unlocked are kept.");
-            SetToolTip(toolTip, btn_MakeVulnerable, "Removes the invulnerability (god mode) override from V, e.g. after using console commands.");
-            SetToolTip(toolTip, btn_ClearBlacklist, "Wardrobe Extra mod: shows the items you hid from the wardrobe again.");
+            SetToolTip(toolTip, btn_UnlockAll, Localizer.T("Extras.UnlockFastTravelTooltip"));
+            SetToolTip(toolTip, btn_MakeVulnerable, Localizer.T("Extras.MakeVulnerableTooltip"));
+            SetToolTip(toolTip, btn_ClearBlacklist, Localizer.T("Extras.WardrobeExtraTooltip"));
         }
 
         // ModernButton draws its text with a child label, which would otherwise swallow the mouse hover
@@ -60,7 +61,7 @@ namespace CP2077SaveEditor.Views.Controls
             var fts = _parentForm.ActiveSaveFile.GetScriptableSystem<FastTravelSystem>();
             if (fts == null)
             {
-                MessageBox.Show("No fast travel data found in this save.", "Unlock Fast Travel");
+                MessageBox.Show(Localizer.T("Extras.NoFastTravelData"), Localizer.T("Extras.UnlockFastTravel"));
                 return;
             }
 
@@ -81,7 +82,7 @@ namespace CP2077SaveEditor.Views.Controls
                 }
             }
 
-            MessageBox.Show($"{added} fast travel point(s) unlocked.", "Unlock Fast Travel");
+            MessageBox.Show(Localizer.T("Extras.FastTravelUnlocked", added), Localizer.T("Extras.UnlockFastTravel"));
         }
 
         private void btn_MakeVulnerable_Click(object sender, EventArgs e)
@@ -108,12 +109,12 @@ namespace CP2077SaveEditor.Views.Controls
                 }
             }
 
-            MessageBox.Show("Invulnerability removed from V.", "Make Vulnerable");
+            MessageBox.Show(Localizer.T("Extras.InvulnerabilityRemoved"), Localizer.T("Extras.MakeVulnerable"));
         }
 
         private void btn_ClearBlacklist_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Clear the Wardrobe Extra blacklist? Hidden items will show up in the wardrobe again.", "Clear Blacklist", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            if (MessageBox.Show(Localizer.T("Extras.ClearBlacklistQuestion"), Localizer.T("Extras.ClearBlacklist"), MessageBoxButtons.YesNo) != DialogResult.Yes)
             {
                 return;
             }

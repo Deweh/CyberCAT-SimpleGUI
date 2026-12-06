@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class AddStat
@@ -58,7 +60,7 @@ namespace CP2077SaveEditor
             this.addButton.Name = "addButton";
             this.addButton.Size = new System.Drawing.Size(71, 21);
             this.addButton.TabIndex = 1;
-            this.addButton.Text = "Add";
+            this.addButton.Text = Localizer.T("Common.Add");
             this.addButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.addButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.addButton.Click += new System.EventHandler(this.addButton_Click);
@@ -76,7 +78,7 @@ namespace CP2077SaveEditor
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "AddStat";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Add Stat";
+            this.Text = Localizer.T("AddStat.Title");
             this.ResumeLayout(false);
 
         }

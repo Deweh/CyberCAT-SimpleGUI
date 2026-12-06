@@ -1,4 +1,6 @@
-﻿namespace CP2077SaveEditor.Views.Controls
+﻿using CP2077SaveEditor.Localization;
+
+namespace CP2077SaveEditor.Views.Controls
 {
     partial class StatsControl
     {
@@ -116,27 +118,27 @@
             // statTypeHeader
             // 
             statTypeHeader.Name = "statTypeHeader";
-            statTypeHeader.Text = "Type";
+            statTypeHeader.Text = Localizer.T("Inventory.ColumnType");
             statTypeHeader.Width = 77;
             // 
             // statModifierHeader
             // 
             statModifierHeader.DisplayIndex = 2;
             statModifierHeader.Name = "statModifierHeader";
-            statModifierHeader.Text = "Modifier";
+            statModifierHeader.Text = Localizer.T("Stats.ColumnModifier");
             statModifierHeader.Width = 87;
             // 
             // statNameHeader
             // 
             statNameHeader.DisplayIndex = 1;
             statNameHeader.Name = "statNameHeader";
-            statNameHeader.Text = "Stat";
+            statNameHeader.Text = Localizer.T("Stats.ColumnStat");
             statNameHeader.Width = 131;
             // 
             // statValueHeader
             // 
             statValueHeader.Name = "statValueHeader";
-            statValueHeader.Text = "Value";
+            statValueHeader.Text = Localizer.T("Stats.ColumnValue");
             // 
             // tabControl1
             // 
@@ -161,7 +163,7 @@
             tab_ModifiersBuffer.Padding = new System.Windows.Forms.Padding(3);
             tab_ModifiersBuffer.Size = new System.Drawing.Size(544, 374);
             tab_ModifiersBuffer.TabIndex = 0;
-            tab_ModifiersBuffer.Text = "Modifiers";
+            tab_ModifiersBuffer.Text = Localizer.T("Stats.Modifiers");
             tab_ModifiersBuffer.UseVisualStyleBackColor = true;
             // 
             // pnl_ModifiersHide
@@ -182,7 +184,7 @@
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(532, 15);
             label6.TabIndex = 10;
-            label6.Text = "This item has no modifiers, but a new entry can be created for it.";
+            label6.Text = Localizer.T("Stats.NoModifiers");
             label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_ModifiersCreate
@@ -197,7 +199,7 @@
             btn_ModifiersCreate.Name = "btn_ModifiersCreate";
             btn_ModifiersCreate.Size = new System.Drawing.Size(200, 32);
             btn_ModifiersCreate.TabIndex = 9;
-            btn_ModifiersCreate.Text = "Create Modifiers";
+            btn_ModifiersCreate.Text = Localizer.T("Stats.CreateModifiers");
             btn_ModifiersCreate.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifiersCreate.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifiersCreate.Click += btn_ModifiersCreate_Click;
@@ -209,7 +211,7 @@
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(532, 15);
             label5.TabIndex = 11;
-            label5.Text = "Note: This feature is in beta. Using it may cause corruption.";
+            label5.Text = Localizer.T("Stats.BetaNote");
             label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnl_ModifiersMenu
@@ -236,7 +238,7 @@
             btn_ModifierDelete.Name = "btn_ModifierDelete";
             btn_ModifierDelete.Size = new System.Drawing.Size(66, 20);
             btn_ModifierDelete.TabIndex = 8;
-            btn_ModifierDelete.Text = "- Delete";
+            btn_ModifierDelete.Text = Localizer.T("Stats.Delete");
             btn_ModifierDelete.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierDelete.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierDelete.Click += btn_ModifierDelete_Click;
@@ -252,7 +254,7 @@
             btn_ModifierAddCurve.Name = "btn_ModifierAddCurve";
             btn_ModifierAddCurve.Size = new System.Drawing.Size(81, 20);
             btn_ModifierAddCurve.TabIndex = 9;
-            btn_ModifierAddCurve.Text = "+ New Curve";
+            btn_ModifierAddCurve.Text = Localizer.T("Stats.NewCurve");
             btn_ModifierAddCurve.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierAddCurve.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierAddCurve.Click += btn_ModifierAddCurve_Click;
@@ -268,7 +270,7 @@
             btn_ModifierAddConstant.Name = "btn_ModifierAddConstant";
             btn_ModifierAddConstant.Size = new System.Drawing.Size(107, 20);
             btn_ModifierAddConstant.TabIndex = 6;
-            btn_ModifierAddConstant.Text = "+ New Constant";
+            btn_ModifierAddConstant.Text = Localizer.T("Stats.NewConstant");
             btn_ModifierAddConstant.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierAddConstant.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierAddConstant.Click += btn_ModifierAddConstant_Click;
@@ -284,7 +286,7 @@
             btn_ModifierAddCombined.Name = "btn_ModifierAddCombined";
             btn_ModifierAddCombined.Size = new System.Drawing.Size(107, 20);
             btn_ModifierAddCombined.TabIndex = 7;
-            btn_ModifierAddCombined.Text = "+ New Combined";
+            btn_ModifierAddCombined.Text = Localizer.T("Stats.NewCombined");
             btn_ModifierAddCombined.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierAddCombined.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierAddCombined.Click += btn_ModifierAddCombined_Click;
@@ -299,7 +301,7 @@
             tab_ForcedModifiersBuffer.Padding = new System.Windows.Forms.Padding(3);
             tab_ForcedModifiersBuffer.Size = new System.Drawing.Size(544, 374);
             tab_ForcedModifiersBuffer.TabIndex = 1;
-            tab_ForcedModifiersBuffer.Text = "Forced Modifiers";
+            tab_ForcedModifiersBuffer.Text = Localizer.T("Stats.ForcedModifiers");
             tab_ForcedModifiersBuffer.UseVisualStyleBackColor = true;
             // 
             // pnl_ForcedModifiersHide
@@ -320,7 +322,7 @@
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(532, 15);
             label2.TabIndex = 7;
-            label2.Text = "This item has no forced modifiers, but a new entry can be created for it.";
+            label2.Text = Localizer.T("Stats.NoForcedModifiers");
             label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_ForcedModifiersCreate
@@ -335,7 +337,7 @@
             btn_ForcedModifiersCreate.Name = "btn_ForcedModifiersCreate";
             btn_ForcedModifiersCreate.Size = new System.Drawing.Size(200, 32);
             btn_ForcedModifiersCreate.TabIndex = 6;
-            btn_ForcedModifiersCreate.Text = "Create Forced Modifiers";
+            btn_ForcedModifiersCreate.Text = Localizer.T("Stats.CreateForcedModifiers");
             btn_ForcedModifiersCreate.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ForcedModifiersCreate.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ForcedModifiersCreate.Click += btn_ForcedModifiersCreate_Click;
@@ -347,7 +349,7 @@
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(532, 15);
             label1.TabIndex = 8;
-            label1.Text = "Note: This feature is in beta. Using it may cause corruption.";
+            label1.Text = Localizer.T("Stats.BetaNote");
             label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lv_ForcedModifiers
@@ -367,27 +369,27 @@
             // columnHeader1
             // 
             columnHeader1.Name = "statTypeHeader";
-            columnHeader1.Text = "Type";
+            columnHeader1.Text = Localizer.T("Inventory.ColumnType");
             columnHeader1.Width = 77;
             // 
             // columnHeader2
             // 
             columnHeader2.DisplayIndex = 2;
             columnHeader2.Name = "statModifierHeader";
-            columnHeader2.Text = "Modifier";
+            columnHeader2.Text = Localizer.T("Stats.ColumnModifier");
             columnHeader2.Width = 87;
             // 
             // columnHeader3
             // 
             columnHeader3.DisplayIndex = 1;
             columnHeader3.Name = "statNameHeader";
-            columnHeader3.Text = "Stat";
+            columnHeader3.Text = Localizer.T("Stats.ColumnStat");
             columnHeader3.Width = 131;
             // 
             // columnHeader4
             // 
             columnHeader4.Name = "statValueHeader";
-            columnHeader4.Text = "Value";
+            columnHeader4.Text = Localizer.T("Stats.ColumnValue");
             // 
             // pnl_ForcedModifiersMenu
             // 
@@ -413,7 +415,7 @@
             btn_ForcedModifierDelete.Name = "btn_ForcedModifierDelete";
             btn_ForcedModifierDelete.Size = new System.Drawing.Size(66, 20);
             btn_ForcedModifierDelete.TabIndex = 8;
-            btn_ForcedModifierDelete.Text = "- Delete";
+            btn_ForcedModifierDelete.Text = Localizer.T("Stats.Delete");
             btn_ForcedModifierDelete.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ForcedModifierDelete.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ForcedModifierDelete.Click += btn_ForcedModifierDelete_Click;
@@ -429,7 +431,7 @@
             btn_ForcedModifierAddCurve.Name = "btn_ForcedModifierAddCurve";
             btn_ForcedModifierAddCurve.Size = new System.Drawing.Size(81, 20);
             btn_ForcedModifierAddCurve.TabIndex = 9;
-            btn_ForcedModifierAddCurve.Text = "+ New Curve";
+            btn_ForcedModifierAddCurve.Text = Localizer.T("Stats.NewCurve");
             btn_ForcedModifierAddCurve.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ForcedModifierAddCurve.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ForcedModifierAddCurve.Click += btn_ForcedModifierAddCurve_Click;
@@ -445,7 +447,7 @@
             btn_ForcedModifierAddConstant.Name = "btn_ForcedModifierAddConstant";
             btn_ForcedModifierAddConstant.Size = new System.Drawing.Size(107, 20);
             btn_ForcedModifierAddConstant.TabIndex = 6;
-            btn_ForcedModifierAddConstant.Text = "+ New Constant";
+            btn_ForcedModifierAddConstant.Text = Localizer.T("Stats.NewConstant");
             btn_ForcedModifierAddConstant.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ForcedModifierAddConstant.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ForcedModifierAddConstant.Click += btn_ForcedModifierAddConstant_Click;
@@ -461,7 +463,7 @@
             btn_ForcedModifierAddCombined.Name = "btn_ForcedModifierAddCombined";
             btn_ForcedModifierAddCombined.Size = new System.Drawing.Size(107, 20);
             btn_ForcedModifierAddCombined.TabIndex = 7;
-            btn_ForcedModifierAddCombined.Text = "+ New Combined";
+            btn_ForcedModifierAddCombined.Text = Localizer.T("Stats.NewCombined");
             btn_ForcedModifierAddCombined.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ForcedModifierAddCombined.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ForcedModifierAddCombined.Click += btn_ForcedModifierAddCombined_Click;
@@ -476,7 +478,7 @@
             tab_InactiveStats.Padding = new System.Windows.Forms.Padding(3);
             tab_InactiveStats.Size = new System.Drawing.Size(544, 374);
             tab_InactiveStats.TabIndex = 2;
-            tab_InactiveStats.Text = "Inactive Stats";
+            tab_InactiveStats.Text = Localizer.T("Stats.InactiveStats");
             tab_InactiveStats.UseVisualStyleBackColor = true;
             // 
             // pnl_InactiveStatsHide
@@ -497,7 +499,7 @@
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(532, 15);
             label3.TabIndex = 4;
-            label3.Text = "This item has no inactive stats, but a new entry can be created for it.";
+            label3.Text = Localizer.T("Stats.NoInactiveStats");
             label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_InactiveStatsCreate
@@ -512,7 +514,7 @@
             btn_InactiveStatsCreate.Name = "btn_InactiveStatsCreate";
             btn_InactiveStatsCreate.Size = new System.Drawing.Size(200, 32);
             btn_InactiveStatsCreate.TabIndex = 3;
-            btn_InactiveStatsCreate.Text = "Create Inactive Stats";
+            btn_InactiveStatsCreate.Text = Localizer.T("Stats.CreateInactiveStats");
             btn_InactiveStatsCreate.TextColor = System.Drawing.SystemColors.ControlText;
             btn_InactiveStatsCreate.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_InactiveStatsCreate.Click += btn_InactiveStatsCreate_Click;
@@ -524,7 +526,7 @@
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(532, 15);
             label4.TabIndex = 5;
-            label4.Text = "Note: This feature is in beta. Using it may cause corruption.";
+            label4.Text = Localizer.T("Stats.BetaNote");
             label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lv_InactiveStats
@@ -543,7 +545,7 @@
             // 
             // col_StatType
             // 
-            col_StatType.Text = "Stat Type";
+            col_StatType.Text = Localizer.T("Stats.StatType");
             col_StatType.Width = 200;
             // 
             // pnl_InactiveStatsMenu
@@ -579,7 +581,7 @@
             btn_InactiveStatsDelete.Name = "btn_InactiveStatsDelete";
             btn_InactiveStatsDelete.Size = new System.Drawing.Size(66, 20);
             btn_InactiveStatsDelete.TabIndex = 8;
-            btn_InactiveStatsDelete.Text = "- Delete";
+            btn_InactiveStatsDelete.Text = Localizer.T("Stats.Delete");
             btn_InactiveStatsDelete.TextColor = System.Drawing.SystemColors.ControlText;
             btn_InactiveStatsDelete.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_InactiveStatsDelete.Click += btn_InactiveStatsDelete_Click;
@@ -595,7 +597,7 @@
             btn_InactiveStatsAdd.Name = "btn_InactiveStatsAdd";
             btn_InactiveStatsAdd.Size = new System.Drawing.Size(81, 20);
             btn_InactiveStatsAdd.TabIndex = 9;
-            btn_InactiveStatsAdd.Text = "+ New Stat";
+            btn_InactiveStatsAdd.Text = Localizer.T("Stats.NewStat");
             btn_InactiveStatsAdd.TextColor = System.Drawing.SystemColors.ControlText;
             btn_InactiveStatsAdd.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_InactiveStatsAdd.Click += btn_InactiveStatsAdd_Click;
@@ -610,7 +612,7 @@
             tab_ModifierGroup.Padding = new System.Windows.Forms.Padding(3);
             tab_ModifierGroup.Size = new System.Drawing.Size(544, 374);
             tab_ModifierGroup.TabIndex = 3;
-            tab_ModifierGroup.Text = "Modifier Groups";
+            tab_ModifierGroup.Text = Localizer.T("Stats.ModifierGroups");
             tab_ModifierGroup.UseVisualStyleBackColor = true;
             // 
             // pnl_ModifierGroupHide
@@ -631,7 +633,7 @@
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(532, 15);
             label7.TabIndex = 4;
-            label7.Text = "This item has no modifier groups, but a new entry can be created for it.";
+            label7.Text = Localizer.T("Stats.NoModifierGroups");
             label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_ModifierGroupCreate
@@ -646,7 +648,7 @@
             btn_ModifierGroupCreate.Name = "btn_ModifierGroupCreate";
             btn_ModifierGroupCreate.Size = new System.Drawing.Size(200, 32);
             btn_ModifierGroupCreate.TabIndex = 3;
-            btn_ModifierGroupCreate.Text = "Create Modifier Group";
+            btn_ModifierGroupCreate.Text = Localizer.T("Stats.CreateModifierGroup");
             btn_ModifierGroupCreate.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierGroupCreate.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierGroupCreate.Click += btn_ModifierGroupCreate_Click;
@@ -658,7 +660,7 @@
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(532, 15);
             label8.TabIndex = 5;
-            label8.Text = "Note: This feature is in beta. Using it may cause corruption.";
+            label8.Text = Localizer.T("Stats.BetaNote");
             label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tv_ModifierGroups
@@ -695,7 +697,7 @@
             btn_ModifierGroupDelete.Name = "btn_ModifierGroupDelete";
             btn_ModifierGroupDelete.Size = new System.Drawing.Size(93, 20);
             btn_ModifierGroupDelete.TabIndex = 8;
-            btn_ModifierGroupDelete.Text = "- Delete Node";
+            btn_ModifierGroupDelete.Text = Localizer.T("Stats.DeleteNode");
             btn_ModifierGroupDelete.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierGroupDelete.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierGroupDelete.Click += btn_ModifierGroupDelete_Click;
@@ -711,7 +713,7 @@
             btn_ModifierGroupAddNode.Name = "btn_ModifierGroupAddNode";
             btn_ModifierGroupAddNode.Size = new System.Drawing.Size(92, 20);
             btn_ModifierGroupAddNode.TabIndex = 9;
-            btn_ModifierGroupAddNode.Text = "+ New Node";
+            btn_ModifierGroupAddNode.Text = Localizer.T("Stats.NewNode");
             btn_ModifierGroupAddNode.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierGroupAddNode.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierGroupAddNode.Click += btn_ModifierGroupAddNode_Click;
@@ -727,7 +729,7 @@
             btn_ModifierGroupAddStat.Name = "btn_ModifierGroupAddStat";
             btn_ModifierGroupAddStat.Size = new System.Drawing.Size(92, 20);
             btn_ModifierGroupAddStat.TabIndex = 10;
-            btn_ModifierGroupAddStat.Text = "+ New Stat";
+            btn_ModifierGroupAddStat.Text = Localizer.T("Stats.NewStat");
             btn_ModifierGroupAddStat.TextColor = System.Drawing.SystemColors.ControlText;
             btn_ModifierGroupAddStat.TextFont = new System.Drawing.Font("Segoe UI", 8.25F);
             btn_ModifierGroupAddStat.Click += btn_ModifierGroupAddStat_Click;

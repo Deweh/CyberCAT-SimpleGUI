@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class StatDetails
@@ -76,7 +78,7 @@ namespace CP2077SaveEditor
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(54, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Modifier:";
+            this.label1.Text = Localizer.T("StatDetails.Modifier");
             // 
             // statTabControl
             // 
@@ -108,7 +110,7 @@ namespace CP2077SaveEditor
             this.combinedStatTab.Padding = new System.Windows.Forms.Padding(3);
             this.combinedStatTab.Size = new System.Drawing.Size(358, 184);
             this.combinedStatTab.TabIndex = 0;
-            this.combinedStatTab.Text = "Combined";
+            this.combinedStatTab.Text = Localizer.T("StatDetails.Combined");
             this.combinedStatTab.UseVisualStyleBackColor = true;
             // 
             // label6
@@ -118,7 +120,7 @@ namespace CP2077SaveEditor
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(38, 13);
             this.label6.TabIndex = 11;
-            this.label6.Text = "Value:";
+            this.label6.Text = Localizer.T("StatDetails.Value");
             // 
             // label5
             // 
@@ -127,7 +129,7 @@ namespace CP2077SaveEditor
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(30, 13);
             this.label5.TabIndex = 10;
-            this.label5.Text = "Stat:";
+            this.label5.Text = Localizer.T("StatDetails.Stat");
             // 
             // label4
             // 
@@ -136,7 +138,7 @@ namespace CP2077SaveEditor
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(50, 13);
             this.label4.TabIndex = 9;
-            this.label4.Text = "Ref Stat:";
+            this.label4.Text = Localizer.T("StatDetails.RefStat");
             // 
             // label3
             // 
@@ -145,7 +147,7 @@ namespace CP2077SaveEditor
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(64, 13);
             this.label3.TabIndex = 8;
-            this.label3.Text = "Ref Object:";
+            this.label3.Text = Localizer.T("StatDetails.RefObject");
             // 
             // combinedValue
             // 
@@ -236,7 +238,7 @@ namespace CP2077SaveEditor
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(63, 13);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Operation:";
+            this.label2.Text = Localizer.T("StatDetails.Operation");
             // 
             // constantStatTab
             // 
@@ -251,7 +253,7 @@ namespace CP2077SaveEditor
             this.constantStatTab.Padding = new System.Windows.Forms.Padding(3);
             this.constantStatTab.Size = new System.Drawing.Size(358, 184);
             this.constantStatTab.TabIndex = 1;
-            this.constantStatTab.Text = "Constant";
+            this.constantStatTab.Text = Localizer.T("StatDetails.Constant");
             this.constantStatTab.UseVisualStyleBackColor = true;
             // 
             // label7
@@ -261,7 +263,7 @@ namespace CP2077SaveEditor
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(38, 13);
             this.label7.TabIndex = 23;
-            this.label7.Text = "Value:";
+            this.label7.Text = Localizer.T("StatDetails.Value");
             // 
             // label8
             // 
@@ -270,7 +272,7 @@ namespace CP2077SaveEditor
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(30, 13);
             this.label8.TabIndex = 22;
-            this.label8.Text = "Stat:";
+            this.label8.Text = Localizer.T("StatDetails.Stat");
             // 
             // constantValue
             // 
@@ -312,7 +314,7 @@ namespace CP2077SaveEditor
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(54, 13);
             this.label12.TabIndex = 12;
-            this.label12.Text = "Modifier:";
+            this.label12.Text = Localizer.T("StatDetails.Modifier");
             // 
             // curveStatTab
             // 
@@ -330,7 +332,7 @@ namespace CP2077SaveEditor
             this.curveStatTab.Name = "curveStatTab";
             this.curveStatTab.Size = new System.Drawing.Size(358, 184);
             this.curveStatTab.TabIndex = 2;
-            this.curveStatTab.Text = "Curve";
+            this.curveStatTab.Text = Localizer.T("StatDetails.Curve");
             this.curveStatTab.UseVisualStyleBackColor = true;
             // 
             // curveName
@@ -354,7 +356,7 @@ namespace CP2077SaveEditor
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(30, 13);
             this.label10.TabIndex = 22;
-            this.label10.Text = "Stat:";
+            this.label10.Text = Localizer.T("StatDetails.Stat");
             // 
             // label11
             // 
@@ -363,7 +365,7 @@ namespace CP2077SaveEditor
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(62, 13);
             this.label11.TabIndex = 21;
-            this.label11.Text = "Curve Stat:";
+            this.label11.Text = Localizer.T("StatDetails.CurveStat");
             // 
             // label13
             // 
@@ -372,7 +374,7 @@ namespace CP2077SaveEditor
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(71, 13);
             this.label13.TabIndex = 20;
-            this.label13.Text = "Curve Name:";
+            this.label13.Text = Localizer.T("StatDetails.CurveName");
             // 
             // curveStatType
             // 
@@ -417,7 +419,7 @@ namespace CP2077SaveEditor
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(82, 13);
             this.label14.TabIndex = 13;
-            this.label14.Text = "Column Name:";
+            this.label14.Text = Localizer.T("StatDetails.ColumnName");
             // 
             // label15
             // 
@@ -426,7 +428,7 @@ namespace CP2077SaveEditor
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(54, 13);
             this.label15.TabIndex = 12;
-            this.label15.Text = "Modifier:";
+            this.label15.Text = Localizer.T("StatDetails.Modifier");
             // 
             // applyCloseButton
             // 
@@ -439,7 +441,7 @@ namespace CP2077SaveEditor
             this.applyCloseButton.Name = "applyCloseButton";
             this.applyCloseButton.Size = new System.Drawing.Size(366, 25);
             this.applyCloseButton.TabIndex = 10;
-            this.applyCloseButton.Text = "Apply && Close";
+            this.applyCloseButton.Text = Localizer.T("Common.ApplyClose");
             this.applyCloseButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.applyCloseButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.applyCloseButton.Click += new System.EventHandler(this.applyCloseButton_Click);
@@ -457,7 +459,7 @@ namespace CP2077SaveEditor
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "StatDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Stat Details";
+            this.Text = Localizer.T("StatDetails.Title");
             this.statTabControl.ResumeLayout(false);
             this.combinedStatTab.ResumeLayout(false);
             this.combinedStatTab.PerformLayout();

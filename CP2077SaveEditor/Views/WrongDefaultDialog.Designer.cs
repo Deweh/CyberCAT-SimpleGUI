@@ -1,4 +1,6 @@
 ﻿
+using CP2077SaveEditor.Localization;
+
 namespace CP2077SaveEditor
 {
     partial class WrongDefaultDialog
@@ -44,8 +46,7 @@ namespace CP2077SaveEditor
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(380, 26);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Your save contains an unexpected value. Please report this issue with the\r\ngenera" +
-    "ted error message below.";
+            this.label1.Text = Localizer.T("WrongDefault.Description");
             // 
             // errorBox
             // 
@@ -63,7 +64,7 @@ namespace CP2077SaveEditor
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(365, 13);
             this.label2.TabIndex = 3;
-            this.label2.Text = "You can ignore this message and continue loading, or cancel loading.";
+            this.label2.Text = Localizer.T("WrongDefault.IgnoreOrCancel");
             // 
             // continueButton
             // 
@@ -75,7 +76,7 @@ namespace CP2077SaveEditor
             this.continueButton.Name = "continueButton";
             this.continueButton.Size = new System.Drawing.Size(108, 28);
             this.continueButton.TabIndex = 4;
-            this.continueButton.Text = "Continue";
+            this.continueButton.Text = Localizer.T("Common.Continue");
             this.continueButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.continueButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.continueButton.Click += new System.EventHandler(this.continueButton_Click);
@@ -90,7 +91,7 @@ namespace CP2077SaveEditor
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(98, 28);
             this.cancelButton.TabIndex = 5;
-            this.cancelButton.Text = "Cancel";
+            this.cancelButton.Text = Localizer.T("Common.Cancel");
             this.cancelButton.TextColor = System.Drawing.SystemColors.ControlText;
             this.cancelButton.TextFont = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
@@ -111,7 +112,7 @@ namespace CP2077SaveEditor
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "WrongDefaultDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Warning";
+            this.Text = Localizer.T("WrongDefault.Title");
             this.ResumeLayout(false);
             this.PerformLayout();
 

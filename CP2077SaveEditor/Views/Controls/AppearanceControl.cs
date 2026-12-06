@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using CP2077SaveEditor.Utils;
 using WolvenKit.RED4.CR2W.JSON;
 using WolvenKit.RED4.Save;
@@ -48,10 +49,12 @@ namespace CP2077SaveEditor.Views.Controls
 
                 if (property.PropertyType.Name != "Object" && property.PropertyType.Name != "Boolean" && property.Name != "MainSections" && property.CanWrite == true)
                 {
+                    // "HairStyle" becomes "Hair Style" unless a translation exists for this option
+                    var propertyKey = "Appearance.Property." + property.Name;
                     var picker = new ModernValuePicker()
                     {
                         Name = property.Name,
-                        PickerName = Regex.Replace(property.Name, "([a-z])([A-Z])", "$1 $2"),
+                        PickerName = Localizer.HasKey(propertyKey) ? Localizer.T(propertyKey) : Regex.Replace(property.Name, "([a-z])([A-Z])", "$1 $2"),
                         Location = new System.Drawing.Point(0, lastPos),
                         Tag = property
                     };
@@ -122,18 +125,18 @@ namespace CP2077SaveEditor.Views.Controls
         private void saveAppearButton_Click(object sender, EventArgs e)
         {
             var saveWindow = new SaveFileDialog();
-            saveWindow.Filter = "Cyberpunk 2077 Character Preset|*.v2preset";
+            saveWindow.Filter = Localizer.T("Appearance.PresetFilter");
             if (saveWindow.ShowDialog() == DialogResult.OK)
             {
                 File.WriteAllText(saveWindow.FileName, RedJsonSerializer.Serialize(new PresetDto { Data = _parentForm.ActiveSaveFile.GetAppearanceContainer() } ));
-                _parentForm.SetStatus("Appearance preset saved.");
+                _parentForm.SetStatus(Localizer.T("Appearance.PresetSaved"));
             }
         }
 
         private void loadAppearButton_Click(object sender, EventArgs e)
         {
             var fileWindow = new OpenFileDialog();
-            fileWindow.Filter = "Cyberpunk 2077 Character Preset|*.v2preset|Cyberpunk 2077 Character Preset|*.preset";
+            fileWindow.Filter = Localizer.T("Appearance.PresetFilterWithLegacy");
             if (fileWindow.ShowDialog() == DialogResult.OK)
             {
                 var ext = Path.GetExtension(fileWindow.FileName);
@@ -144,7 +147,7 @@ namespace CP2077SaveEditor.Views.Controls
                 {
                     if (text.StartsWith('L'))
                     {
-                        MessageBox.Show("Loading of \"Appearance Change Unlocker\" presets is not supported!", "Error", MessageBoxButtons.OK);
+                        MessageBox.Show(Localizer.T("Appearance.LegacyPresetNotSupported"), Localizer.T("Common.Error"), MessageBoxButtons.OK);
                         return;
                     }
 
@@ -175,7 +178,7 @@ namespace CP2077SaveEditor.Views.Controls
                             }
                             catch (Exception)
                             {
-                                MessageBox.Show("Unknown error while reading preset!", "Error", MessageBoxButtons.OK);
+                                MessageBox.Show(Localizer.T("Appearance.UnknownPresetError"), Localizer.T("Common.Error"), MessageBoxButtons.OK);
                                 return;
                             }
                         }
@@ -196,7 +199,7 @@ namespace CP2077SaveEditor.Views.Controls
                 _parentForm.ActiveSaveFile.SetAppearanceContainer(newValues);
                 ChangeTracker.MarkChanged();
                 RefreshAppearanceValues();
-                _parentForm.SetStatus("Appearance preset loaded.");
+                _parentForm.SetStatus(Localizer.T("Appearance.PresetLoaded"));
             }
         }
 
