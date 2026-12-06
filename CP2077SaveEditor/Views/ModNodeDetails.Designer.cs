@@ -311,7 +311,7 @@ namespace CP2077SaveEditor
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Name = "ModNodeDetails";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "ModNodeDetails";
+            Text = Localizer.T("ModNodeDetails.Title");
             ResumeLayout(false);
             PerformLayout();
         }

@@ -326,7 +326,7 @@ namespace CP2077SaveEditor.Views.Controls
                 return;
             }
 
-            new StatsForm().Init("Player", statsMap);
+            new StatsForm().Init(Localizer.T("Stats.PlayerTitle"), statsMap);
         }
 
         private void lifePathBox_SelectedIndexChanged(object sender, EventArgs e)

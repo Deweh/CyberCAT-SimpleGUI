@@ -86,7 +86,7 @@ namespace CP2077SaveEditor.Views.Controls
             this.txt_Search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.txt_Search.Location = new System.Drawing.Point(3, 5);
             this.txt_Search.Name = "txt_Search";
-            this.txt_Search.PlaceholderText = "Search";
+            this.txt_Search.PlaceholderText = Localizer.T("Vehicles.SearchPlaceholder");
             this.txt_Search.Size = new System.Drawing.Size(631, 23);
             this.txt_Search.TabIndex = 0;
             this.txt_Search.TextChanged += new System.EventHandler(this.txt_Search_TextChanged);

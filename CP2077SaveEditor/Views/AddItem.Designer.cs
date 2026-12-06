@@ -45,7 +45,7 @@ namespace CP2077SaveEditor.Views
             txt_Search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txt_Search.Location = new System.Drawing.Point(12, 12);
             txt_Search.Name = "txt_Search";
-            txt_Search.PlaceholderText = "Search (e.g. Preset_Overture)";
+            txt_Search.PlaceholderText = Localizer.T("AddItem.SearchPlaceholder");
             txt_Search.Size = new System.Drawing.Size(290, 22);
             txt_Search.TabIndex = 0;
             txt_Search.TextChanged += txt_Search_TextChanged;
@@ -135,7 +135,7 @@ namespace CP2077SaveEditor.Views
             MinimumSize = new System.Drawing.Size(400, 250);
             Name = "AddItem";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Add Item";
+            Text = Localizer.T("AddItem.Title");
             ((System.ComponentModel.ISupportInitialize)num_Quantity).EndInit();
             ResumeLayout(false);
             PerformLayout();

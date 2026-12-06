@@ -85,7 +85,7 @@ namespace CP2077SaveEditor
                     if (activeItem.IsQuantityOnly())
                     {
                         //SimpleItemData parsing
-                        this.Text = activeItem.ItemInfo.ItemId.Id.ResolvedText + " (Simple Item)";
+                        this.Text = activeItem.ItemInfo.ItemId.Id.ResolvedText + Localizer.T("ItemDetails.SimpleItemSuffix");
 
                         quantityUpDown.Value = activeItem.Quantity;
                     }
@@ -93,7 +93,7 @@ namespace CP2077SaveEditor
                     if (activeItem.HasExtendedData())
                     {
                         //ModableItemData parsing
-                        this.Text = activeItem.ItemInfo.ItemId.Id.ResolvedText + " (Modable Item)";
+                        this.Text = activeItem.ItemInfo.ItemId.Id.ResolvedText + Localizer.T("ItemDetails.ModableItemSuffix");
 
                         if (activeItem.HasQuantity())
                         {
