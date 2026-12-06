@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
+using CP2077SaveEditor.Localization;
 using WolvenKit.RED4.CR2W.JSON;
 using WolvenKit.RED4.Save;
 using WolvenKit.RED4.Types;
@@ -41,7 +42,7 @@ public class AppearanceHelper2
             var playerPuppet = (PlayerPuppetPS?)_saveFileHelper.GetPSDataContainer()?.Entries.FirstOrDefault(x => x.Data is PlayerPuppetPS)?.Data;
             if (playerPuppet == null)
             {
-                MessageBox.Show("Player data not found. Body Gender cannot be changed.", "Notice");
+                MessageBox.Show(Localizer.T("Appearance.PlayerDataNotFound"), Localizer.T("Common.Notice"));
                 return;
             }
 
@@ -50,11 +51,11 @@ public class AppearanceHelper2
             var newPreset = RedJsonSerializer.Deserialize<PresetDto>(defaultPreset, new RedJsonSerializerOptions { JsonVersion = WolvenKit.Common.Constants.RedJsonVersion })?.Data;
             if (newPreset?.Preset == null)
             {
-                MessageBox.Show("The default appearance could not be loaded. Body Gender cannot be changed.", "Error");
+                MessageBox.Show(Localizer.T("Appearance.DefaultAppearanceMissing"), Localizer.T("Common.Error"));
                 return;
             }
 
-            if (!suppressPrompt && MessageBox.Show("Changing body gender will reset all appearance options to default. Do you wish to continue?", "Warning", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            if (!suppressPrompt && MessageBox.Show(Localizer.T("Appearance.ChangeBodyGenderConfirm"), Localizer.T("Common.Warning"), MessageBoxButtons.YesNo) != DialogResult.Yes)
             {
                 return;
             }
@@ -71,7 +72,7 @@ public class AppearanceHelper2
         get => PresetWrapper.IsBrainGenderMale ? AppearanceGender.Male : AppearanceGender.Female;
         set
         {
-            if (MessageBox.Show("Changing voice tone can lead to major bugs. Do you wish to continue?", "Warning", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            if (MessageBox.Show(Localizer.T("Appearance.ChangeVoiceToneConfirm"), Localizer.T("Common.Warning"), MessageBoxButtons.YesNo) != DialogResult.Yes)
             {
                 return;
             }
