@@ -127,7 +127,8 @@ namespace CP2077SaveEditor.Localization
         /// </summary>
         private static string ResolveLanguage(string requested)
         {
-            if (string.IsNullOrWhiteSpace(requested) || string.Equals(requested, "auto", StringComparison.OrdinalIgnoreCase))
+            var automatic = string.IsNullOrWhiteSpace(requested) || string.Equals(requested, "auto", StringComparison.OrdinalIgnoreCase);
+            if (automatic)
             {
                 requested = CultureInfo.CurrentUICulture.Name;
             }
@@ -138,26 +139,23 @@ namespace CP2077SaveEditor.Localization
                 return exact;
             }
 
-            // "zh-CN" and friends all use the Simplified Chinese translation
-            var culture = CultureInfo.CurrentUICulture;
-            foreach (var candidate in new[] { requested, culture.Name, culture.TwoLetterISOLanguageName })
+            // "zh-CN", "zh-SG" and plain "zh" all use the Simplified Chinese translation
+            if (requested.StartsWith("zh", StringComparison.OrdinalIgnoreCase) && s_availableLanguages.Contains("zh-Hans"))
             {
-                if (string.IsNullOrEmpty(candidate))
-                {
-                    continue;
-                }
+                return "zh-Hans";
+            }
 
-                var match = s_availableLanguages.FirstOrDefault(x =>
-                    x.Equals(candidate, StringComparison.OrdinalIgnoreCase) ||
-                    x.StartsWith(candidate + "-", StringComparison.OrdinalIgnoreCase));
-                if (match != null)
+            // "de-AT" matches "de"; only follow the Windows culture this far when the language was not
+            // requested explicitly, so an unknown "Language" value in config.json falls back to English
+            if (automatic && requested.Length >= 2)
+            {
+                var twoLetter = requested.Substring(0, 2);
+                var prefix = s_availableLanguages.FirstOrDefault(x =>
+                    x.Equals(twoLetter, StringComparison.OrdinalIgnoreCase) ||
+                    (x.Length > 2 && x.Substring(0, 2).Equals(twoLetter, StringComparison.OrdinalIgnoreCase)));
+                if (prefix != null)
                 {
-                    return match;
-                }
-
-                if (candidate.StartsWith("zh", StringComparison.OrdinalIgnoreCase))
-                {
-                    return "zh-Hans";
+                    return prefix;
                 }
             }
 

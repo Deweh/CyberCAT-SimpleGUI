@@ -149,6 +149,26 @@ dotnet test CP2077SaveEditor.Tests/CP2077SaveEditor.Tests.csproj -p:Platform=x64
 The `".NET 10 SDK"` workflow (`.github/workflows/build.yml`) runs the same tests on every push, so a
 broken translation file is caught before a release.
 
+## Migration status
+
+Migrated (uses `Localizer.T`, no hard-coded UI text left):
+
+- `Program.cs`
+- `Views/MainForm.cs`, `Views/MainForm.Designer.cs`
+- `Views/Controls/SaveBrowserControl.cs`
+- Sidebar menu labels (from `IGameControl.GameControlName` through the `Menu.*` keys)
+
+Still to migrate (tracked for the next commits):
+
+- `Views/Controls/InventoryControl.cs` (+ designer)
+- `Views/Controls/PlayerStatsControl.cs` (+ designer)
+- `Views/Controls/PerksControl.cs`, `CyberwareControl.cs`, `VehiclesControl.cs`,
+  `QuestFactsControl.cs`, `ExtrasControl.cs`, `AppearanceControl.cs` (+ designers)
+- `Views/AddItem.cs`, `AddFact.cs`, `AddStat.cs`, `ItemDetails.cs`, `ModNodeDetails.cs`,
+  `StatDetails.cs`, `StatsForm.cs`, `AdvancedAppearanceDialog.cs`, `WrongDefaultDialog.cs`,
+  `CraftingComponentsDialog.cs` (+ designers)
+- `Utils/UpdateChecker.cs`, `Utils/SaveFileHelper.cs` and mod support messages
+
 ## Known limitations
 
 - The language is applied at startup; changing `Language` in `config.json` requires restarting the
